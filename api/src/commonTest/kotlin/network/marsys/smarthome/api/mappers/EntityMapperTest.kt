@@ -45,7 +45,9 @@ import network.marsys.smarthome.domain.entity.SmartLock
 import network.marsys.smarthome.domain.entity.SmartPlug
 import network.marsys.smarthome.domain.entity.Speaker
 import network.marsys.smarthome.domain.entity.System
+import network.marsys.smarthome.domain.entity.System.MemoryType
 import network.marsys.smarthome.domain.entity.Thermostat
+import network.marsys.smarthome.domain.entity.Thermostat.TemperatureType
 import network.marsys.smarthome.domain.entity.naming
 import network.marsys.smarthome.domain.unit.celsius
 import network.marsys.smarthome.domain.unit.gigabytes
@@ -150,11 +152,19 @@ private val entities = listOf(
                 temperature = optional(MeasureTemperature(current = 65.0.celsius)),
             ),
             memory = System.Memory(
-                total = required(MeasureDataSize(current = 8.0.gigabytes)),
-                available = required(MeasureDataSize(current = 4.0.gigabytes)),
+                total = required(
+                    MeasureDataSize(current = 8.0.gigabytes) with MemoryType.Total,
+                ),
+                available = required(
+                    MeasureDataSize(current = 4.0.gigabytes) with MemoryType.Available,
+                ),
                 swap = System.Memory.Swap(
-                    total = required(MeasureDataSize(current = 2.0.gigabytes)),
-                    available = required(MeasureDataSize(current = 1.0.gigabytes)),
+                    total = required(
+                        MeasureDataSize(current = 2.0.gigabytes) with MemoryType.SwapTotal,
+                    ),
+                    available = required(
+                        MeasureDataSize(current = 1.0.gigabytes) with MemoryType.SwapAvailable,
+                    ),
                 ),
             ),
             startedAt = System.StartedAt(
@@ -171,8 +181,12 @@ private val entities = listOf(
             mode = required(ThermostatMode(current = Mode.Auto)),
             temperatures = Thermostat.Temperatures(
                 target = required(TargetTemperature(current = 22.0.celsius)),
-                current = required(MeasureTemperature(current = 21.0.celsius)),
-                outdoor = optional(MeasureTemperature(current = 15.0.celsius)),
+                current = required(
+                    MeasureTemperature(current = 21.0.celsius) with TemperatureType.Current,
+                ),
+                outdoor = optional(
+                    MeasureTemperature(current = 15.0.celsius) with TemperatureType.Outdoor,
+                ),
             ),
             childLock = optional(ChildLock(current = false)),
             windowDetection = optional(WindowDetection(current = true)),

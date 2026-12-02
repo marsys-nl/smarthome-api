@@ -20,6 +20,7 @@ import network.marsys.smarthome.domain.capability.ThermostatMode.Mode
 import network.marsys.smarthome.domain.capability.WindowDetection
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.domain.entity.Thermostat
+import network.marsys.smarthome.domain.entity.Thermostat.TemperatureType
 import network.marsys.smarthome.domain.entity.naming
 import network.marsys.smarthome.domain.unit.celsius
 
@@ -38,7 +39,7 @@ val ThermostatMapperTest by testSuite(
                     mode = required(ThermostatMode(current = Mode.Auto)),
                     temperatures = Thermostat.Temperatures(
                         target = required(TargetTemperature(current = 22.0.celsius)),
-                        current = required(MeasureTemperature(current = 21.0.celsius)),
+                        current = required(MeasureTemperature(current = 21.0.celsius) with TemperatureType.Current),
                         outdoor = optional(null),
                     ),
                     childLock = optional(null),
@@ -61,8 +62,8 @@ val ThermostatMapperTest by testSuite(
                     mode = required(ThermostatMode(current = Mode.Auto)),
                     temperatures = Thermostat.Temperatures(
                         target = required(TargetTemperature(current = 22.0.celsius)),
-                        current = required(MeasureTemperature(current = 21.0.celsius)),
-                        outdoor = optional(MeasureTemperature(current = 15.0.celsius)),
+                        current = required(MeasureTemperature(current = 21.0.celsius) with TemperatureType.Current),
+                        outdoor = optional(MeasureTemperature(current = 15.0.celsius) with TemperatureType.Outdoor),
                     ),
                     childLock = optional(ChildLock(current = false)),
                     windowDetection = optional(WindowDetection(current = true)),
@@ -91,7 +92,7 @@ val ThermostatMapperTest by testSuite(
                     mode = required(ThermostatMode(current = Mode.Auto)),
                     temperatures = Thermostat.Temperatures(
                         target = required(TargetTemperature(current = 22.0.celsius)),
-                        current = required(MeasureTemperature(current = 21.0.celsius)),
+                        current = required(MeasureTemperature(current = 21.0.celsius) with TemperatureType.Current),
                         outdoor = optional(null),
                     ),
                     childLock = optional(null),

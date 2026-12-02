@@ -1,5 +1,6 @@
 package network.marsys.smarthome.api.mappers.capability
 
+import network.marsys.smarthome.api.mappers.ContextAwareMapper
 import network.marsys.smarthome.api.mappers.Mapper
 import network.marsys.smarthome.domain.capability.Capability
 
@@ -21,14 +22,21 @@ object CapabilityConstraintApiMapper {
 object CapabilityConstraintDomainMapper {
     fun <C : Capability<*, *>, T : Any> required(
         source: T,
-        mapper: Mapper<T, C>,
-    ): Capability.Required<C> = Capability.Required(value = mapper(source))
+        mapper: ContextAwareMapper<T, C>,
+        context: Capability.Context = Capability.Context.Empty,
+    ): Capability.Required<C> = Capability.Required(
+        value = mapper(source, context),
+    )
 
     fun <C : Capability<*, *>, T : Any> optional(
         source: T?,
-        mapper: Mapper<T, C>,
+        mapper: ContextAwareMapper<T, C>,
+        context: Capability.Context = Capability.Context.Empty,
     ): Capability.Optional<C> = when (source) {
         null -> Capability.Unsupported
-        else -> Capability.Available(value = mapper(source))
+
+        else -> Capability.Available(
+            value = mapper(source, context),
+        )
     }
 }

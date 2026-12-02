@@ -99,11 +99,27 @@ object SystemDomainMapper : Mapper<SystemEntityResponse, System> {
             temperature = optional(source = state.processor.temperature, mapper = MeasureTemperatureDomainMapper),
         ),
         memory = System.Memory(
-            total = required(source = state.memory.total, mapper = MeasureDataSizeDomainMapper),
-            available = required(source = state.memory.available, mapper = MeasureDataSizeDomainMapper),
+            total = required(
+                source = state.memory.total,
+                mapper = MeasureDataSizeDomainMapper,
+                context = System.MemoryType.Total,
+            ),
+            available = required(
+                source = state.memory.available,
+                mapper = MeasureDataSizeDomainMapper,
+                context = System.MemoryType.Available,
+            ),
             swap = System.Memory.Swap(
-                total = required(source = state.memory.swap.total, mapper = MeasureDataSizeDomainMapper),
-                available = required(source = state.memory.swap.available, mapper = MeasureDataSizeDomainMapper),
+                total = required(
+                    source = state.memory.swap.total,
+                    mapper = MeasureDataSizeDomainMapper,
+                    context = System.MemoryType.SwapTotal,
+                ),
+                available = required(
+                    source = state.memory.swap.available,
+                    mapper = MeasureDataSizeDomainMapper,
+                    context = System.MemoryType.SwapAvailable,
+                ),
             ),
         ),
         startedAt = System.StartedAt(

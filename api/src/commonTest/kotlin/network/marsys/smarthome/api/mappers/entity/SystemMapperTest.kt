@@ -15,6 +15,7 @@ import network.marsys.smarthome.domain.capability.MeasureLoad
 import network.marsys.smarthome.domain.capability.MeasureTemperature
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.domain.entity.System
+import network.marsys.smarthome.domain.entity.System.MemoryType
 import network.marsys.smarthome.domain.entity.naming
 import network.marsys.smarthome.domain.unit.celsius
 import network.marsys.smarthome.domain.unit.gigabytes
@@ -52,11 +53,11 @@ val SystemMapperTest by testSuite(
                         temperature = optional(null),
                     ),
                     memory = System.Memory(
-                        total = required(MeasureDataSize(current = 8.0.gigabytes)),
-                        available = required(MeasureDataSize(current = 4.0.gigabytes)),
+                        total = required(MeasureDataSize(current = 8.0.gigabytes) with MemoryType.Total),
+                        available = required(MeasureDataSize(current = 4.0.gigabytes) with MemoryType.Available),
                         swap = System.Memory.Swap(
-                            total = required(MeasureDataSize(current = 2.0.gigabytes)),
-                            available = required(MeasureDataSize(current = 1.0.gigabytes)),
+                            total = required(MeasureDataSize(current = 2.0.gigabytes) with MemoryType.SwapTotal),
+                            available = required(MeasureDataSize(current = 1.0.gigabytes) with MemoryType.SwapAvailable),
                         ),
                     ),
                     startedAt = System.StartedAt(
@@ -96,11 +97,11 @@ val SystemMapperTest by testSuite(
                         temperature = optional(MeasureTemperature(current = 45.0.celsius)),
                     ),
                     memory = System.Memory(
-                        total = required(MeasureDataSize(current = 8.0.gigabytes)),
-                        available = required(MeasureDataSize(current = 4.0.gigabytes)),
+                        total = required(MeasureDataSize(current = 8.0.gigabytes) with MemoryType.Total),
+                        available = required(MeasureDataSize(current = 4.0.gigabytes) with MemoryType.Available),
                         swap = System.Memory.Swap(
-                            total = required(MeasureDataSize(current = 2.0.gigabytes)),
-                            available = required(MeasureDataSize(current = 1.0.gigabytes)),
+                            total = required(MeasureDataSize(current = 2.0.gigabytes) with MemoryType.SwapTotal),
+                            available = required(MeasureDataSize(current = 1.0.gigabytes) with MemoryType.SwapAvailable),
                         ),
                     ),
                     startedAt = System.StartedAt(
@@ -144,11 +145,11 @@ val SystemMapperTest by testSuite(
                         temperature = optional(null),
                     ),
                     memory = System.Memory(
-                        total = required(MeasureDataSize(current = 8.0.gigabytes)),
-                        available = required(MeasureDataSize(current = 4.0.gigabytes)),
+                        total = required(MeasureDataSize(current = 8.0.gigabytes) with MemoryType.Total),
+                        available = required(MeasureDataSize(current = 4.0.gigabytes) with MemoryType.Available),
                         swap = System.Memory.Swap(
-                            total = required(MeasureDataSize(current = 2.0.gigabytes)),
-                            available = required(MeasureDataSize(current = 1.0.gigabytes)),
+                            total = required(MeasureDataSize(current = 2.0.gigabytes) with MemoryType.SwapTotal),
+                            available = required(MeasureDataSize(current = 1.0.gigabytes) with MemoryType.SwapAvailable),
                         ),
                     ),
                     startedAt = System.StartedAt(

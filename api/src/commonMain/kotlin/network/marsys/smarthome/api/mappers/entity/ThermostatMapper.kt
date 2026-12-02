@@ -70,8 +70,16 @@ object ThermostatDomainMapper : Mapper<ThermostatEntityResponse, Thermostat> {
         mode = required(source = state.mode, mapper = ThermostatModeDomainMapper),
         temperatures = Thermostat.Temperatures(
             target = required(source = state.temperatures.target, mapper = TargetTemperatureDomainMapper),
-            current = required(source = state.temperatures.current, mapper = MeasureTemperatureDomainMapper),
-            outdoor = optional(source = state.temperatures.outdoor, mapper = MeasureTemperatureDomainMapper),
+            current = required(
+                source = state.temperatures.current,
+                mapper = MeasureTemperatureDomainMapper,
+                context = Thermostat.TemperatureType.Current,
+            ),
+            outdoor = optional(
+                source = state.temperatures.outdoor,
+                mapper = MeasureTemperatureDomainMapper,
+                context = Thermostat.TemperatureType.Outdoor,
+            ),
         ),
         childLock = optional(source = state.childLock, mapper = ChildLockDomainMapper),
         windowDetection = optional(source = state.windowDetection, mapper = WindowDetectionDomainMapper),

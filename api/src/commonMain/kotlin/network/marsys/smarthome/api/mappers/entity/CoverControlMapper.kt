@@ -14,42 +14,19 @@ import network.marsys.smarthome.api.models.entity.CoverControlResponse
 import network.marsys.smarthome.domain.entity.Cover
 
 object CoverControlApiMapper : Mapper<Cover.Control, CoverControlResponse> {
-    override fun invoke(source: Cover.Control) = when (source) {
-        is Cover.Control.WithPosition ->
-            CoverControlResponse(
-                position = CapabilityConstraintApiMapper.invoke(source = source.position, mapper = PositionApiMapper),
-                movement = CapabilityConstraintApiMapper.invoke(source = source.movement, mapper = MovementApiMapper),
-            )
-
-        is Cover.Control.WithoutPosition ->
-            CoverControlResponse(
-                opened = CapabilityConstraintApiMapper.invoke(source = source.opened, mapper = OpenedApiMapper),
-                movement = CapabilityConstraintApiMapper.invoke(source = source.movement, mapper = MovementApiMapper),
-            )
-    }
+    override fun invoke(source: Cover.Control) =
+        CoverControlResponse(
+            position = CapabilityConstraintApiMapper.invoke(source = source.position, mapper = PositionApiMapper),
+            movement = CapabilityConstraintApiMapper.invoke(source = source.movement, mapper = MovementApiMapper),
+            opened = CapabilityConstraintApiMapper.invoke(source = source.opened, mapper = OpenedApiMapper),
+        )
 }
 
 object CoverControlDomainMapper : Mapper<CoverControlResponse, Cover.Control> {
-    override fun invoke(source: CoverControlResponse): Cover.Control {
-        val movement = optional(source = source.movement, mapper = MovementDomainMapper)
-
-        return when {
-            source.position != null && source.opened != null ->
-                error("Invalid cover control response: both position and opened cannot be present")
-
-            source.position != null ->
-                Cover.Control.WithPosition(
-                    position = required(source = source.position, mapper = PositionDomainMapper),
-                    movement = movement,
-                )
-
-            source.opened != null ->
-                Cover.Control.WithoutPosition(
-                    opened = required(source = source.opened, mapper = OpenedDomainMapper),
-                    movement = movement,
-                )
-
-            else -> error("Invalid cover control response: either position or opened must be present")
-        }
-    }
+    override fun invoke(source: CoverControlResponse): Cover.Control =
+        Cover.Control(
+            opened = required(source = source.opened, mapper = OpenedDomainMapper),
+            position = optional(source = source.position, mapper = PositionDomainMapper),
+            movement = optional(source = source.movement, mapper = MovementDomainMapper),
+        )
 }

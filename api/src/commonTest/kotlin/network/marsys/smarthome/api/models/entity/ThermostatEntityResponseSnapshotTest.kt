@@ -3,13 +3,13 @@ package network.marsys.smarthome.api.models.entity
 import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.api.expectThrows
+import dev.nmarsman.expect.assertions.hasMessage
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
-import dev.nmarsman.expect.assertions.isNotNull
 import dev.nmarsman.expect.assertions.isNull
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import network.marsys.smarthome.api.apiModuleSerializersModule
-import network.marsys.smarthome.domain.capability.ThermostatMode
 import network.marsys.smarthome.domain.capability.ThermostatMode.Mode
 
 val ThermostatEntityResponseSnapshotTest by testSuite(
@@ -30,6 +30,7 @@ val ThermostatEntityResponseSnapshotTest by testSuite(
             state = ThermostatEntityResponse.State(
                 onOff = true,
                 mode = Mode.Auto.name,
+                status = ThermostatEntityResponse.Status.Heating,
                 temperatures = ThermostatEntityResponse.Temperatures(
                     target = 25.0,
                     current = 20.5,
@@ -55,6 +56,7 @@ val ThermostatEntityResponseSnapshotTest by testSuite(
                     |    "state": {
                     |        "onOff": true,
                     |        "mode": "Auto",
+                    |        "status": "heating",
                     |        "temperatures": {
                     |            "target": 25.0,
                     |            "current": 20.5,
@@ -105,6 +107,7 @@ val ThermostatEntityResponseSnapshotTest by testSuite(
             |    "state": {
             |        "onOff": true,
             |        "mode": "Auto",
+            |        "status": "heating",
             |        "temperatures": {
             |            "target": 25.0,
             |            "current": 20.5,
@@ -140,5 +143,64 @@ val ThermostatEntityResponseSnapshotTest by testSuite(
         expectThat(decoded)
             .get(EntityResponse::state)
             .isNull()
+    }
+
+    listOf(
+        ThermostatEntityResponse.Status.Idle,
+        ThermostatEntityResponse.Status.Heating,
+        ThermostatEntityResponse.Status.Cooling,
+        ThermostatEntityResponse.Status.Off,
+    ).forEach {
+        test(name = "Serializing and deserializing thermostat entity statuses succeed") {
+            val encoded = json.encodeToString(
+                serializer = ThermostatEntityResponse.Status.serializer(),
+                value = it,
+            )
+
+            val decoded = json.decodeFromString(
+                deserializer = ThermostatEntityResponse.Status.serializer(),
+                string = encoded,
+            )
+
+            expectThat(decoded)
+                .isEqualTo(it)
+        }
+    }
+
+    mapOf(
+        "object" to """{"type":"heating"}""",
+        "array" to """["heating"]""",
+        "number" to "42",
+        "boolean" to "true",
+        "null" to "null",
+    ).forEach { (kind, element) ->
+        test(name = "Deserialize thermostat entity status element fails if element is $kind") {
+            expectThrows<SerializationException> {
+                json.decodeFromString<EntityResponse>(
+                    string = """
+                        |{
+                        |    "type": "thermostat",
+                        |    "identifier": "thermostat.living-room",
+                        |    "naming": {
+                        |        "key": "thermostat.living-room"
+                        |    },
+                        |    "state": {
+                        |        "onOff": true,
+                        |        "mode": "Auto",
+                        |        "status": $element,
+                        |        "temperatures": {
+                        |            "target": 25.0,
+                        |            "current": 20.5,
+                        |            "outdoor": 8.5
+                        |        },
+                        |        "child-lock": true,
+                        |        "window-detection": true,
+                        |        "scheduled-mode": false
+                        |    }
+                        |}
+                    """.trimMargin(),
+                )
+            }.hasMessage("Unsupported type: $element")
+        }
     }
 }

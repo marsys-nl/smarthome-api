@@ -17,6 +17,8 @@ import network.marsys.smarthome.domain.capability.ScheduledMode
 import network.marsys.smarthome.domain.capability.TargetTemperature
 import network.marsys.smarthome.domain.capability.ThermostatMode
 import network.marsys.smarthome.domain.capability.ThermostatMode.Mode
+import network.marsys.smarthome.domain.capability.ThermostatStatus
+import network.marsys.smarthome.domain.capability.ThermostatStatus.Status
 import network.marsys.smarthome.domain.capability.WindowDetection
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.domain.entity.Thermostat
@@ -37,6 +39,7 @@ val ThermostatMapperTest by testSuite(
                 state = Thermostat.State.Known(
                     onOff = required(OnOff(current = true)),
                     mode = required(ThermostatMode(current = Mode.Auto)),
+                    status = required(ThermostatStatus(current = Status.Heating)),
                     temperatures = Thermostat.Temperatures(
                         target = required(TargetTemperature(current = 22.0.celsius)),
                         current = required(MeasureTemperature(current = 21.0.celsius) with TemperatureType.Current),
@@ -60,6 +63,7 @@ val ThermostatMapperTest by testSuite(
                 state = Thermostat.State.Known(
                     onOff = required(OnOff(current = true)),
                     mode = required(ThermostatMode(current = Mode.Auto)),
+                    status = required(ThermostatStatus(current = Status.Heating)),
                     temperatures = Thermostat.Temperatures(
                         target = required(TargetTemperature(current = 22.0.celsius)),
                         current = required(MeasureTemperature(current = 21.0.celsius) with TemperatureType.Current),
@@ -90,6 +94,7 @@ val ThermostatMapperTest by testSuite(
                 state = Thermostat.State.Known(
                     onOff = required(OnOff(current = true)),
                     mode = required(ThermostatMode(current = Mode.Auto)),
+                    status = required(ThermostatStatus(current = Status.Heating)),
                     temperatures = Thermostat.Temperatures(
                         target = required(TargetTemperature(current = 22.0.celsius)),
                         current = required(MeasureTemperature(current = 21.0.celsius) with TemperatureType.Current),
@@ -136,6 +141,7 @@ val ThermostatMapperTest by testSuite(
                 state = ThermostatEntityResponse.State(
                     onOff = true,
                     mode = Mode.Auto.name,
+                    status = ThermostatEntityResponse.Status.Heating,
                     temperatures = ThermostatEntityResponse.Temperatures(
                         target = 22.0,
                         current = 21.0,
@@ -159,6 +165,7 @@ val ThermostatMapperTest by testSuite(
                 state = ThermostatEntityResponse.State(
                     onOff = true,
                     mode = Mode.Auto.name,
+                    status = ThermostatEntityResponse.Status.Heating,
                     temperatures = ThermostatEntityResponse.Temperatures(
                         target = 22.0,
                         current = 21.0,
@@ -189,6 +196,7 @@ val ThermostatMapperTest by testSuite(
                 state = ThermostatEntityResponse.State(
                     onOff = true,
                     mode = Mode.Auto.name,
+                    status = ThermostatEntityResponse.Status.Heating,
                     temperatures = ThermostatEntityResponse.Temperatures(
                         target = 22.0,
                         current = 21.0,

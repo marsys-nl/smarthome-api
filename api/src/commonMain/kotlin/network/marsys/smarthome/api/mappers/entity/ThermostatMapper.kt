@@ -19,6 +19,8 @@ import network.marsys.smarthome.api.mappers.capability.TargetTemperatureApiMappe
 import network.marsys.smarthome.api.mappers.capability.TargetTemperatureDomainMapper
 import network.marsys.smarthome.api.mappers.capability.ThermostatModeApiMapper
 import network.marsys.smarthome.api.mappers.capability.ThermostatModeDomainMapper
+import network.marsys.smarthome.api.mappers.capability.ThermostatStatusApiMapper
+import network.marsys.smarthome.api.mappers.capability.ThermostatStatusDomainMapper
 import network.marsys.smarthome.api.mappers.capability.WindowDetectionApiMapper
 import network.marsys.smarthome.api.mappers.capability.WindowDetectionDomainMapper
 import network.marsys.smarthome.api.models.entity.ThermostatEntityResponse
@@ -38,6 +40,7 @@ object ThermostatApiMapper : Mapper<Thermostat, ThermostatEntityResponse> {
     private fun map(state: Thermostat.State.Known) = ThermostatEntityResponse.State(
         onOff = CapabilityConstraintApiMapper.invoke(source = state.onOff, mapper = OnOffApiMapper),
         mode = CapabilityConstraintApiMapper.invoke(source = state.mode, mapper = ThermostatModeApiMapper),
+        status = CapabilityConstraintApiMapper.invoke(source = state.status, mapper = ThermostatStatusApiMapper),
         temperatures = ThermostatEntityResponse.Temperatures(
             target = CapabilityConstraintApiMapper
                 .invoke(source = state.temperatures.target, mapper = TargetTemperatureApiMapper),
@@ -68,6 +71,7 @@ object ThermostatDomainMapper : Mapper<ThermostatEntityResponse, Thermostat> {
     private fun map(state: ThermostatEntityResponse.State) = Thermostat.State.Known(
         onOff = required(source = state.onOff, mapper = OnOffDomainMapper),
         mode = required(source = state.mode, mapper = ThermostatModeDomainMapper),
+        status = required(source = state.status, mapper = ThermostatStatusDomainMapper),
         temperatures = Thermostat.Temperatures(
             target = required(source = state.temperatures.target, mapper = TargetTemperatureDomainMapper),
             current = required(

@@ -30,8 +30,9 @@ val BlindMapperTest by testSuite(
                 identifier = EntityIdentifier("blind.living-room"),
                 naming = Blind.naming(),
                 state = Blind.State.Known(
-                    control = Cover.Control.WithPosition(
-                        position = required(Position(current = 50.percent)),
+                    control = Cover.Control(
+                        opened = required(Opened(current = true)),
+                        position = optional(Position(current = 50.percent)),
                         movement = optional(Movement(current = Direction.Idle)),
                     ),
                 ),
@@ -47,8 +48,9 @@ val BlindMapperTest by testSuite(
                 identifier = EntityIdentifier("blind.living-room"),
                 naming = Blind.naming(),
                 state = Blind.State.Known(
-                    control = Cover.Control.WithPosition(
-                        position = required(Position(current = 50.percent)),
+                    control = Cover.Control(
+                        opened = required(Opened(current = true)),
+                        position = optional(Position(current = 50.percent)),
                         movement = optional(Movement(current = Direction.Idle)),
                     ),
                 ),
@@ -64,7 +66,7 @@ val BlindMapperTest by testSuite(
                 identifier = EntityIdentifier("blind.living-room"),
                 naming = Blind.naming(),
                 state = Blind.State.Known(
-                    control = Cover.Control.WithoutPosition(
+                    control = Cover.Control(
                         opened = required(Opened(current = true)),
                         movement = optional(Movement(current = Direction.Idle)),
                     ),
@@ -98,8 +100,8 @@ val BlindMapperTest by testSuite(
                 naming = EntityResponse.Naming(key = "blind.living-room"),
                 state = BlindEntityResponse.State(
                     control = CoverControlResponse(
+                        opened = true,
                         movement = Direction.Idle.name,
-                        opened = null,
                         position = 50.0,
                     ),
                 ),

@@ -2,6 +2,7 @@ package network.marsys.smarthome.api.models.entity
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import network.marsys.smarthome.api.models.capability.CapabilityValue
 import kotlin.time.Instant
 
 @Serializable
@@ -45,21 +46,21 @@ data class SystemEntityResponse(
 
     @Serializable
     data class Processor(
-        val load: Double,
-        val temperature: Double? = null,
+        val load: CapabilityValue.Simple<Double>,
+        val temperature: CapabilityValue.Simple<Double>? = null,
     )
 
     @Serializable
     data class Memory(
-        val total: Double,
-        val available: Double,
+        val total: CapabilityValue.Simple<Double>,
+        val available: CapabilityValue.Simple<Double>,
         val swap: Swap,
     )
 
     @Serializable
     data class Swap(
-        val total: Double,
-        val available: Double,
+        val total: CapabilityValue.Simple<Double>,
+        val available: CapabilityValue.Simple<Double>,
     )
 
     @Serializable

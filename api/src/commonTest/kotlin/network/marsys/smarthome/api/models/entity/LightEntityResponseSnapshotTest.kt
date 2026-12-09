@@ -9,6 +9,7 @@ import dev.nmarsman.expect.assertions.isNotNull
 import dev.nmarsman.expect.assertions.isNull
 import kotlinx.serialization.json.Json
 import network.marsys.smarthome.api.apiModuleSerializersModule
+import network.marsys.smarthome.api.helper.controllable
 
 val LightEntityResponseSnapshotTest by testSuite(
     name = "Light entity response snapshot tests",
@@ -27,8 +28,8 @@ val LightEntityResponseSnapshotTest by testSuite(
                 qualifier = "dining-table",
             ),
             state = LightEntityResponse.State(
-                onOff = true,
-                brightness = 0.5,
+                onOff = controllable(true),
+                brightness = controllable(0.5),
             ),
         )
 
@@ -45,8 +46,16 @@ val LightEntityResponseSnapshotTest by testSuite(
                     |        "qualifier": "dining-table"
                     |    },
                     |    "state": {
-                    |        "onOff": true,
-                    |        "brightness": 0.5
+                    |        "onOff": {
+                    |            "current": true,
+                    |            "origin": "reported",
+                    |            "control": "controllable"
+                    |        },
+                    |        "brightness": {
+                    |            "current": 0.5,
+                    |            "origin": "reported",
+                    |            "control": "controllable"
+                    |        }
                     |    }
                     |}
                 """.trimMargin(),
@@ -60,7 +69,7 @@ val LightEntityResponseSnapshotTest by testSuite(
                 key = "light.living-room",
             ),
             state = LightEntityResponse.State(
-                onOff = true,
+                onOff = controllable(true),
                 brightness = null,
             ),
         )
@@ -77,7 +86,11 @@ val LightEntityResponseSnapshotTest by testSuite(
                     |        "key": "light.living-room"
                     |    },
                     |    "state": {
-                    |        "onOff": true
+                    |        "onOff": {
+                    |            "current": true,
+                    |            "origin": "reported",
+                    |            "control": "controllable"
+                    |        }
                     |    }
                     |}
                 """.trimMargin(),
@@ -119,8 +132,16 @@ val LightEntityResponseSnapshotTest by testSuite(
             |        "qualifier": "dining-table"
             |    },
             |    "state": {
-            |        "onOff": true,
-            |        "brightness": 0.5
+            |        "onOff": {
+            |            "current": true,
+            |            "origin": "reported",
+            |            "control": "controllable"
+            |        },
+            |        "brightness": {
+            |            "current": 0.5,
+            |            "origin": "reported",
+            |            "control": "controllable"
+            |        }
             |    }
             |}
         """.trimMargin()
@@ -141,8 +162,8 @@ val LightEntityResponseSnapshotTest by testSuite(
                 this
                     .isNotNull()
                     .isA<LightEntityResponse.State>()
-                    .with(LightEntityResponse.State::onOff) { isEqualTo(true) }
-                    .with(LightEntityResponse.State::brightness) { isEqualTo(0.5) }
+                    .with(LightEntityResponse.State::onOff) { isEqualTo(controllable(true)) }
+                    .with(LightEntityResponse.State::brightness) { isEqualTo(controllable(0.5)) }
             }
     }
 
@@ -155,7 +176,11 @@ val LightEntityResponseSnapshotTest by testSuite(
             |        "key": "light.living-room"
             |    },
             |    "state": {
-            |        "onOff": true
+            |        "onOff": {
+            |            "current": true,
+            |            "origin": "reported",
+            |            "control": "controllable"
+            |        }
             |    }
             |}
         """.trimMargin()
@@ -176,7 +201,7 @@ val LightEntityResponseSnapshotTest by testSuite(
                 this
                     .isNotNull()
                     .isA<LightEntityResponse.State>()
-                    .with(LightEntityResponse.State::onOff) { isEqualTo(true) }
+                    .with(LightEntityResponse.State::onOff) { isEqualTo(controllable(true)) }
                     .with(LightEntityResponse.State::brightness) { isNull() }
             }
     }
@@ -212,6 +237,9 @@ val LightEntityResponseSnapshotTest by testSuite(
             val encoded = """
                 |{
                 |    "type": "light",
+                |    "naming": {
+                |        "key": "light.living-room"
+                |    }
                 |}
             """.trimMargin()
 
@@ -229,7 +257,11 @@ val LightEntityResponseSnapshotTest by testSuite(
                 |        "key": "light.living-room"
                 |    },
                 |    "state": {
-                |        "brightness": 0.5
+                |        "brightness": {
+                |            "current": 0.5,
+                |            "origin": "reported",
+                |            "control": "controllable"
+                |        }
                 |    }
                 |}
             """.trimMargin()

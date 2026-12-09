@@ -4,6 +4,7 @@ import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isNull
+import network.marsys.smarthome.api.helper.controllable
 import network.marsys.smarthome.api.models.entity.CameraEntityResponse
 import network.marsys.smarthome.api.models.entity.EntityResponse
 import network.marsys.smarthome.domain.capability.Capability.Companion.required
@@ -53,7 +54,7 @@ val CameraMapperTest by testSuite(
                 identifier = "camera.living-room",
                 naming = EntityResponse.Naming(key = "camera.living-room"),
                 state = CameraEntityResponse.State(
-                    onOff = true,
+                    onOff = controllable(true),
                 ),
             )
 

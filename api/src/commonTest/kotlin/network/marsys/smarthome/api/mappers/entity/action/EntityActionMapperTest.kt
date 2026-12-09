@@ -4,11 +4,13 @@ import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
+import dev.nmarsman.expect.assertions.isNull
 import network.marsys.smarthome.api.models.entity.action.EntityActionRequest
 import network.marsys.smarthome.domain.capability.Brightness
 import network.marsys.smarthome.domain.capability.Movement
 import network.marsys.smarthome.domain.capability.OnOff
 import network.marsys.smarthome.domain.capability.TargetTemperature
+import network.marsys.smarthome.domain.entity.Entity
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.domain.entity.Thermostat
 import network.marsys.smarthome.domain.unit.celsius
@@ -179,5 +181,14 @@ val EntityActionMapperTest by testSuite(
                     isEqualTo(22.5.celsius)
                 }
         }
+    }
+
+    test(name = "Mapping an unsupported entity action should return null") {
+        val source = object : Entity.Action {
+            override val entity = EntityIdentifier("entity.test")
+        }
+
+        expectThat(EntityActionApiMapper.invoke(source))
+            .isNull()
     }
 }

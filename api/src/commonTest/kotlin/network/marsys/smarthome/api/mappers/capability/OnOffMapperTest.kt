@@ -4,6 +4,7 @@ import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
+import network.marsys.smarthome.domain.capability.Capability
 import network.marsys.smarthome.domain.capability.OnOff
 
 val OnOffMapperTest by testSuite(
@@ -31,5 +32,19 @@ val OnOffMapperTest by testSuite(
                 .get(OnOff::current)
                 .isEqualTo(source)
         }
+    }
+
+    test(name = "Mapping OnOff without explicit control should use the default control") {
+        expectThat(
+            OnOffDomainMapper.invoke(
+                source = true,
+                context = Capability.Context.Empty,
+            ),
+        ).isEqualTo(
+            OnOff(
+                current = true,
+                control = Capability.Control.Controllable,
+            ),
+        )
     }
 }

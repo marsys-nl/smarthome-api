@@ -8,6 +8,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.JsonTransformingSerializer
 import kotlinx.serialization.json.jsonObject
+import network.marsys.smarthome.api.models.capability.CapabilityValue
 import network.marsys.smarthome.api.models.platform.ContextElementMessage
 import network.marsys.smarthome.domain.capability.WindowDetection
 
@@ -20,24 +21,30 @@ data class ThermostatEntityResponse(
 ) : EntityResponse {
     @Serializable
     data class State(
-        val onOff: Boolean,
-        val mode: String,
-        @Serializable(with = ThermostatEntityResponseStatusSerializer::class)
-        val status: Status,
+        @SerialName("onOff")
+        val onOff: CapabilityValue.Simple<Boolean>,
+        @SerialName("mode")
+        val mode: CapabilityValue.Simple<String>,
+        @SerialName("status")
+        val status: CapabilityValue.Simple<
+            @Serializable(with = ThermostatEntityResponseStatusSerializer::class)
+            Status,
+            >,
+        @SerialName("temperatures")
         val temperatures: Temperatures,
-        @SerialName("child-lock")
-        val childLock: Boolean?,
-        @SerialName("window-detection")
-        val windowDetection: Boolean?,
-        @SerialName("scheduled-mode")
-        val scheduledMode: Boolean?,
+        @SerialName("childLock")
+        val childLock: CapabilityValue.Simple<Boolean>? = null,
+        @SerialName("windowDetection")
+        val windowDetection: CapabilityValue.Simple<Boolean>? = null,
+        @SerialName("scheduledMode")
+        val scheduledMode: CapabilityValue.Simple<Boolean>? = null,
     ) : EntityResponse.State
 
     @Serializable
     data class Temperatures(
-        val target: Double,
-        val current: Double,
-        val outdoor: Double?,
+        val target: CapabilityValue.Simple<Double>,
+        val current: CapabilityValue.Simple<Double>,
+        val outdoor: CapabilityValue.Simple<Double>? = null,
     )
 
     @Serializable

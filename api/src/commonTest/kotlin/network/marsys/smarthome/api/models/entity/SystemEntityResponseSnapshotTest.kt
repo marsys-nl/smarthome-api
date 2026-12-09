@@ -6,6 +6,8 @@ import dev.nmarsman.expect.api.expectThrows
 import dev.nmarsman.expect.assertions.isEqualTo
 import kotlinx.serialization.json.Json
 import network.marsys.smarthome.api.apiModuleSerializersModule
+import network.marsys.smarthome.api.helper.controllable
+import network.marsys.smarthome.api.helper.readOnly
 import kotlin.time.Instant
 
 val SystemEntityResponseSnapshotTest by testSuite(
@@ -39,15 +41,15 @@ val SystemEntityResponseSnapshotTest by testSuite(
                 ),
             ),
             processor = SystemEntityResponse.Processor(
-                load = 0.15,
-                temperature = 55.0,
+                load = readOnly(0.15),
+                temperature = readOnly(55.0),
             ),
             memory = SystemEntityResponse.Memory(
-                total = 8.0,
-                available = 4.0,
+                total = readOnly(8.0),
+                available = readOnly(4.0),
                 swap = SystemEntityResponse.Swap(
-                    total = 2.0,
-                    available = 1.0,
+                    total = readOnly(2.0),
+                    available = readOnly(1.0),
                 ),
             ),
             SystemEntityResponse.StartedAt(
@@ -86,15 +88,39 @@ val SystemEntityResponseSnapshotTest by testSuite(
                     |            }
                     |        },
                     |        "processor": {
-                    |            "load": 0.15,
-                    |            "temperature": 55.0
+                    |            "load": {
+                    |                "current": 0.15,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            },
+                    |            "temperature": {
+                    |                "current": 55.0,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            }
                     |        },
                     |        "memory": {
-                    |            "total": 8.0,
-                    |            "available": 4.0,
+                    |            "total": {
+                    |                "current": 8.0,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            },
+                    |            "available": {
+                    |                "current": 4.0,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            },
                     |            "swap": {
-                    |                "total": 2.0,
-                    |                "available": 1.0
+                    |                "total": {
+                    |                    "current": 2.0,
+                    |                    "origin": "reported",
+                    |                    "control": "read-only"
+                    |                },
+                    |                "available": {
+                    |                    "current": 1.0,
+                    |                    "origin": "reported",
+                    |                    "control": "read-only"
+                    |                }
                     |            }
                     |        },
                     |        "startedAt": {
@@ -149,14 +175,34 @@ val SystemEntityResponseSnapshotTest by testSuite(
                     |            }
                     |        },
                     |        "processor": {
-                    |            "load": 0.15
+                    |            "load": {
+                    |                "current": 0.15,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            }
                     |        },
                     |        "memory": {
-                    |            "total": 8.0,
-                    |            "available": 4.0,
+                    |            "total": {
+                    |                "current": 8.0,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            },
+                    |            "available": {
+                    |                "current": 4.0,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            },
                     |            "swap": {
-                    |                "total": 2.0,
-                    |                "available": 1.0
+                    |                "total": {
+                    |                    "current": 2.0,
+                    |                    "origin": "reported",
+                    |                    "control": "read-only"
+                    |                },
+                    |                "available": {
+                    |                    "current": 1.0,
+                    |                    "origin": "reported",
+                    |                    "control": "read-only"
+                    |                }
                     |            }
                     |        },
                     |        "startedAt": {

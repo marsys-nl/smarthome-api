@@ -8,6 +8,8 @@ import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
 import dev.nmarsman.expect.assertions.isNull
 import dev.nmarsman.expect.assertions.isTrue
+import network.marsys.smarthome.api.helper.controllable
+import network.marsys.smarthome.api.helper.readOnly
 import network.marsys.smarthome.api.models.entity.CoverControlResponse
 import network.marsys.smarthome.domain.capability.Capability
 import network.marsys.smarthome.domain.capability.Capability.Companion.optional
@@ -33,9 +35,9 @@ val CoverControlMapperTest by testSuite(
             )
 
             expectThat(CoverControlApiMapper.invoke(source))
-                .with(CoverControlResponse::movement) { isEqualTo(Idle.name) }
-                .with(CoverControlResponse::opened) { isTrue() }
-                .with(CoverControlResponse::position) { isEqualTo(50.0) }
+                .with(CoverControlResponse::movement) { isEqualTo(controllable(Idle.name)) }
+                .with(CoverControlResponse::opened) { isEqualTo(readOnly(true)) }
+                .with(CoverControlResponse::position) { isEqualTo(readOnly(50.0)) }
         }
 
         test(name = "Mapping cover control with position succeeds - only required capabilities present") {
@@ -47,8 +49,8 @@ val CoverControlMapperTest by testSuite(
 
             expectThat(CoverControlApiMapper.invoke(source))
                 .with(CoverControlResponse::movement) { isNull() }
-                .with(CoverControlResponse::opened) { isTrue() }
-                .with(CoverControlResponse::position) { isEqualTo(50.0) }
+                .with(CoverControlResponse::opened) { isEqualTo(readOnly(true)) }
+                .with(CoverControlResponse::position) { isEqualTo(readOnly(50.0)) }
         }
 
         test(name = "Mapping cover control without position succeeds - all capabilities present") {
@@ -58,8 +60,8 @@ val CoverControlMapperTest by testSuite(
             )
 
             expectThat(CoverControlApiMapper.invoke(source))
-                .with(CoverControlResponse::movement) { isEqualTo(Idle.name) }
-                .with(CoverControlResponse::opened) { isEqualTo(true) }
+                .with(CoverControlResponse::movement) { isEqualTo(controllable(Idle.name)) }
+                .with(CoverControlResponse::opened) { isEqualTo(readOnly(true)) }
                 .with(CoverControlResponse::position) { isNull() }
         }
 
@@ -71,7 +73,7 @@ val CoverControlMapperTest by testSuite(
 
             expectThat(CoverControlApiMapper.invoke(source))
                 .with(CoverControlResponse::movement) { isNull() }
-                .with(CoverControlResponse::opened) { isEqualTo(true) }
+                .with(CoverControlResponse::opened) { isEqualTo(readOnly(true)) }
                 .with(CoverControlResponse::position) { isNull() }
         }
     }
@@ -81,9 +83,9 @@ val CoverControlMapperTest by testSuite(
     ) {
         test(name = "Mapping cover control with position succeeds - all capabilities present") {
             val source = CoverControlResponse(
-                opened = true,
-                movement = Idle.name,
-                position = 50.0,
+                opened = readOnly(true),
+                movement = controllable(Idle.name),
+                position = controllable(50.0),
             )
 
             expectThat(CoverControlDomainMapper.invoke(source))
@@ -95,9 +97,9 @@ val CoverControlMapperTest by testSuite(
 
         test(name = "Mapping cover control with position succeeds - only required capabilities present") {
             val source = CoverControlResponse(
-                opened = true,
+                opened = readOnly(true),
                 movement = null,
-                position = 50.0,
+                position = readOnly(50.0),
             )
 
             expectThat(CoverControlDomainMapper.invoke(source))
@@ -109,8 +111,8 @@ val CoverControlMapperTest by testSuite(
 
         test(name = "Mapping cover control without position succeeds - all capabilities present") {
             val source = CoverControlResponse(
-                movement = Idle.name,
-                opened = true,
+                movement = controllable(Idle.name),
+                opened = readOnly(true),
                 position = null,
             )
 
@@ -124,7 +126,7 @@ val CoverControlMapperTest by testSuite(
         test(name = "Mapping cover control without position succeeds - only required capabilities present") {
             val source = CoverControlResponse(
                 movement = null,
-                opened = true,
+                opened = readOnly(true),
                 position = null,
             )
 

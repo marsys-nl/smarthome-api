@@ -5,6 +5,7 @@ import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isNotNull
 import dev.nmarsman.expect.assertions.isNull
+import network.marsys.smarthome.api.helper.readOnly
 import network.marsys.smarthome.api.models.entity.EntityResponse
 import network.marsys.smarthome.api.models.entity.SystemEntityResponse
 import network.marsys.smarthome.domain.capability.Capability
@@ -205,15 +206,15 @@ val SystemMapperTest by testSuite(
                         ),
                     ),
                     processor = SystemEntityResponse.Processor(
-                        load = 50.0,
+                        load = readOnly(50.0),
                         temperature = null,
                     ),
                     memory = SystemEntityResponse.Memory(
-                        total = 8.0,
-                        available = 4.0,
+                        total = readOnly(8.0),
+                        available = readOnly(4.0),
                         swap = SystemEntityResponse.Swap(
-                            total = 2.0,
-                            available = 1.0,
+                            total = readOnly(2.0),
+                            available = readOnly(1.0),
                         ),
                     ),
                     startedAt = SystemEntityResponse.StartedAt(
@@ -249,15 +250,15 @@ val SystemMapperTest by testSuite(
                         ),
                     ),
                     processor = SystemEntityResponse.Processor(
-                        load = 50.0,
-                        temperature = 45.0,
+                        load = readOnly(50.0),
+                        temperature = readOnly(45.0),
                     ),
                     memory = SystemEntityResponse.Memory(
-                        total = 8.0,
-                        available = 4.0,
+                        total = readOnly(8.0),
+                        available = readOnly(4.0),
                         swap = SystemEntityResponse.Swap(
-                            total = 2.0,
-                            available = 1.0,
+                            total = readOnly(2.0),
+                            available = readOnly(1.0),
                         ),
                     ),
                     startedAt = SystemEntityResponse.StartedAt(
@@ -297,15 +298,15 @@ val SystemMapperTest by testSuite(
                         ),
                     ),
                     processor = SystemEntityResponse.Processor(
-                        load = 50.0,
+                        load = readOnly(50.0),
                         temperature = null,
                     ),
                     memory = SystemEntityResponse.Memory(
-                        total = 8.0,
-                        available = 4.0,
+                        total = readOnly(8.0),
+                        available = readOnly(4.0),
                         swap = SystemEntityResponse.Swap(
-                            total = 2.0,
-                            available = 1.0,
+                            total = readOnly(2.0),
+                            available = readOnly(1.0),
                         ),
                     ),
                     startedAt = SystemEntityResponse.StartedAt(

@@ -9,6 +9,7 @@ import dev.nmarsman.expect.assertions.isNotNull
 import dev.nmarsman.expect.assertions.isNull
 import kotlinx.serialization.json.Json
 import network.marsys.smarthome.api.apiModuleSerializersModule
+import network.marsys.smarthome.api.helper.controllable
 
 val FanEntityResponseSnapshotTest by testSuite(
     name = "Fan entity response snapshot tests",
@@ -26,7 +27,7 @@ val FanEntityResponseSnapshotTest by testSuite(
                 key = "fan.bedroom",
             ),
             state = FanEntityResponse.State(
-                onOff = true,
+                onOff = controllable(true),
             ),
         )
 
@@ -42,7 +43,11 @@ val FanEntityResponseSnapshotTest by testSuite(
                     |        "key": "fan.bedroom"
                     |    },
                     |    "state": {
-                    |        "onOff": true
+                    |        "onOff": {
+                    |            "current": true,
+                    |            "origin": "reported",
+                    |            "control": "controllable"
+                    |        }
                     |    }
                     |}
                 """.trimMargin(),
@@ -83,7 +88,11 @@ val FanEntityResponseSnapshotTest by testSuite(
             |        "key": "fan.bedroom"
             |    },
             |    "state": {
-            |        "onOff": true
+            |        "onOff": {
+            |            "current": true,
+            |            "origin": "reported",
+            |            "control": "controllable"
+            |        }
             |    }
             |}
         """.trimMargin()

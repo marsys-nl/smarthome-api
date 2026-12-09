@@ -5,6 +5,8 @@ import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isNotNull
 import dev.nmarsman.expect.assertions.isNull
+import network.marsys.smarthome.api.helper.controllable
+import network.marsys.smarthome.api.helper.readOnly
 import network.marsys.smarthome.api.models.entity.EntityResponse
 import network.marsys.smarthome.api.models.entity.ThermostatEntityResponse
 import network.marsys.smarthome.domain.capability.Capability
@@ -139,12 +141,12 @@ val ThermostatMapperTest by testSuite(
                 identifier = "thermostat.living-room",
                 naming = EntityResponse.Naming(key = "thermostat.living-room"),
                 state = ThermostatEntityResponse.State(
-                    onOff = true,
-                    mode = Mode.Auto.name,
-                    status = ThermostatEntityResponse.Status.Heating,
+                    onOff = controllable(true),
+                    mode = controllable(Mode.Auto.name),
+                    status = controllable(ThermostatEntityResponse.Status.Heating),
                     temperatures = ThermostatEntityResponse.Temperatures(
-                        target = 22.0,
-                        current = 21.0,
+                        target = readOnly(22.0),
+                        current = readOnly(21.0),
                         outdoor = null,
                     ),
                     childLock = null,
@@ -163,17 +165,17 @@ val ThermostatMapperTest by testSuite(
                 identifier = "thermostat.living-room",
                 naming = EntityResponse.Naming(key = "thermostat.living-room"),
                 state = ThermostatEntityResponse.State(
-                    onOff = true,
-                    mode = Mode.Auto.name,
-                    status = ThermostatEntityResponse.Status.Heating,
+                    onOff = controllable(true),
+                    mode = controllable(Mode.Auto.name),
+                    status = controllable(ThermostatEntityResponse.Status.Heating),
                     temperatures = ThermostatEntityResponse.Temperatures(
-                        target = 22.0,
-                        current = 21.0,
-                        outdoor = 15.0,
+                        target = readOnly(22.0),
+                        current = readOnly(21.0),
+                        outdoor = readOnly(15.0),
                     ),
-                    childLock = true,
-                    windowDetection = false,
-                    scheduledMode = false,
+                    childLock = controllable(true),
+                    windowDetection = controllable(false),
+                    scheduledMode = controllable(false),
                 ),
             )
 
@@ -194,12 +196,12 @@ val ThermostatMapperTest by testSuite(
                 identifier = "thermostat.living-room",
                 naming = EntityResponse.Naming(key = "thermostat.living-room"),
                 state = ThermostatEntityResponse.State(
-                    onOff = true,
-                    mode = Mode.Auto.name,
-                    status = ThermostatEntityResponse.Status.Heating,
+                    onOff = controllable(true),
+                    mode = controllable(Mode.Auto.name),
+                    status = controllable(ThermostatEntityResponse.Status.Heating),
                     temperatures = ThermostatEntityResponse.Temperatures(
-                        target = 22.0,
-                        current = 21.0,
+                        target = readOnly(22.0),
+                        current = readOnly(21.0),
                         outdoor = null,
                     ),
                     childLock = null,

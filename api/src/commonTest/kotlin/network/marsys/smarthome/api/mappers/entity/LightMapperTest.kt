@@ -5,6 +5,7 @@ import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isNotNull
 import dev.nmarsman.expect.assertions.isNull
+import network.marsys.smarthome.api.helper.controllable
 import network.marsys.smarthome.api.models.entity.EntityResponse
 import network.marsys.smarthome.api.models.entity.LightEntityResponse
 import network.marsys.smarthome.domain.capability.Brightness
@@ -91,8 +92,8 @@ val LightMapperTest by testSuite(
                 identifier = "light.living-room",
                 naming = EntityResponse.Naming(key = "light.living-room"),
                 state = LightEntityResponse.State(
-                    onOff = true,
-                    brightness = 50.0,
+                    onOff = controllable(true),
+                    brightness = controllable(50.0),
                 ),
             )
 
@@ -106,8 +107,8 @@ val LightMapperTest by testSuite(
                 identifier = "light.living-room",
                 naming = EntityResponse.Naming(key = "light.living-room"),
                 state = LightEntityResponse.State(
-                    onOff = true,
-                    brightness = 50.0,
+                    onOff = controllable(true),
+                    brightness = controllable(50.0),
                 ),
             )
 
@@ -122,7 +123,7 @@ val LightMapperTest by testSuite(
                 identifier = "light.living-room",
                 naming = EntityResponse.Naming(key = "light.living-room"),
                 state = LightEntityResponse.State(
-                    onOff = true,
+                    onOff = controllable(true),
                     brightness = null,
                 ),
             )

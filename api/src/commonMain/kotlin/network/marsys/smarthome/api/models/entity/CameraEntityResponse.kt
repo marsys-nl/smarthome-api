@@ -2,6 +2,7 @@ package network.marsys.smarthome.api.models.entity
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import network.marsys.smarthome.api.models.capability.CapabilityValue
 
 @Serializable
 @SerialName("camera")
@@ -12,6 +13,6 @@ data class CameraEntityResponse(
 ) : EntityResponse {
     @Serializable
     data class State(
-        val onOff: Boolean,
+        val onOff: CapabilityValue.Simple<Boolean>,
     ) : EntityResponse.State
 }

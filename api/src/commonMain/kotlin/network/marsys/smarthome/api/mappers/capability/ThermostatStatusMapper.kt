@@ -1,5 +1,6 @@
 package network.marsys.smarthome.api.mappers.capability
 
+import network.marsys.smarthome.api.mappers.CapabilityDomainMapper
 import network.marsys.smarthome.api.mappers.ContextAwareMapper
 import network.marsys.smarthome.api.mappers.Mapper
 import network.marsys.smarthome.api.models.entity.ThermostatEntityResponse
@@ -16,8 +17,12 @@ object ThermostatStatusApiMapper : Mapper<ThermostatStatus, ThermostatEntityResp
     }
 }
 
-object ThermostatStatusDomainMapper : ContextAwareMapper<ThermostatEntityResponse.Status, ThermostatStatus> {
-    override fun invoke(source: ThermostatEntityResponse.Status, context: Capability.Context) =
+object ThermostatStatusDomainMapper : CapabilityDomainMapper<ThermostatEntityResponse.Status, ThermostatStatus> {
+    override fun invoke(
+        source: ThermostatEntityResponse.Status,
+        context: Capability.Context,
+        control: Capability.Control,
+    ) =
         ThermostatStatus(
             current = when (source) {
                 ThermostatEntityResponse.Status.Idle -> ThermostatStatus.Status.Idle
@@ -26,5 +31,6 @@ object ThermostatStatusDomainMapper : ContextAwareMapper<ThermostatEntityRespons
                 ThermostatEntityResponse.Status.Off -> ThermostatStatus.Status.Off
             },
             context = context,
+            control = control,
         )
 }

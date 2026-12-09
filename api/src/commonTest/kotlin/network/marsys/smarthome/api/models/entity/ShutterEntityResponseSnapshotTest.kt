@@ -9,6 +9,8 @@ import dev.nmarsman.expect.assertions.isNotNull
 import dev.nmarsman.expect.assertions.isNull
 import kotlinx.serialization.json.Json
 import network.marsys.smarthome.api.apiModuleSerializersModule
+import network.marsys.smarthome.api.helper.controllable
+import network.marsys.smarthome.api.helper.readOnly
 import network.marsys.smarthome.domain.capability.Movement
 import network.marsys.smarthome.domain.capability.Movement.Direction.Idle
 
@@ -29,9 +31,9 @@ val ShutterEntityResponseSnapshotTest by testSuite(
             ),
             state = ShutterEntityResponse.State(
                 control = CoverControlResponse(
-                    movement = Idle.name,
-                    opened = true,
-                    position = 50.0,
+                    movement = controllable(Idle.name),
+                    opened = readOnly(true),
+                    position = readOnly(50.0),
                 ),
             ),
         )
@@ -49,9 +51,21 @@ val ShutterEntityResponseSnapshotTest by testSuite(
                     |    },
                     |    "state": {
                     |        "control": {
-                    |            "opened": true,
-                    |            "movement": "Idle",
-                    |            "position": 50.0
+                    |            "opened": {
+                    |                "current": true,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            },
+                    |            "movement": {
+                    |                "current": "Idle",
+                    |                "origin": "reported",
+                    |                "control": "controllable"
+                    |            },
+                    |            "position": {
+                    |                "current": 50.0,
+                    |                "origin": "reported",
+                    |                "control": "read-only"
+                    |            }
                     |        }
                     |    }
                     |}
@@ -94,9 +108,21 @@ val ShutterEntityResponseSnapshotTest by testSuite(
             |    },
             |    "state": {
             |        "control": {
-            |            "movement": "Idle",
-            |            "opened": true,
-            |            "position": 50.0
+            |            "opened": {
+            |                "current": true,
+            |                "origin": "reported",
+            |                "control": "read-only"
+            |            },
+            |            "movement": {
+            |                "current": "Idle",
+            |                "origin": "reported",
+            |                "control": "controllable"
+            |            },
+            |            "position": {
+            |                "current": 50.0,
+            |                "origin": "reported",
+            |                "control": "read-only"
+            |            }
             |        }
             |    }
             |}
@@ -109,9 +135,9 @@ val ShutterEntityResponseSnapshotTest by testSuite(
             .isA<ShutterEntityResponse.State>()
             .get(ShutterEntityResponse.State::control)
             .isA<CoverControlResponse>()
-            .with(CoverControlResponse::movement) { isEqualTo(Idle.name) }
-            .with(CoverControlResponse::opened) { isEqualTo(true) }
-            .with(CoverControlResponse::position) { isEqualTo(50.0) }
+            .with(CoverControlResponse::movement) { isEqualTo(controllable(Idle.name)) }
+            .with(CoverControlResponse::opened) { isEqualTo(readOnly(true)) }
+            .with(CoverControlResponse::position) { isEqualTo(readOnly(50.0)) }
     }
 
     test(name = "Deserializing shutter entity response succeeds with unknown state") {

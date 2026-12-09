@@ -4,6 +4,7 @@ import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isNull
+import network.marsys.smarthome.api.helper.controllable
 import network.marsys.smarthome.api.models.entity.EntityResponse
 import network.marsys.smarthome.api.models.entity.SmartPlugEntityResponse
 import network.marsys.smarthome.domain.capability.Capability.Companion.required
@@ -53,7 +54,7 @@ val SmartPlugMapperTest by testSuite(
                 identifier = "smart-plug.office",
                 naming = EntityResponse.Naming(key = "smart-plug.office"),
                 state = SmartPlugEntityResponse.State(
-                    onOff = true,
+                    onOff = controllable(true),
                 ),
             )
 

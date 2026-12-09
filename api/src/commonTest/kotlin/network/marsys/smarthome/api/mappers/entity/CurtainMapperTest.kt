@@ -4,6 +4,7 @@ import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isNull
+import network.marsys.smarthome.api.helper.controllable
 import network.marsys.smarthome.api.models.entity.CoverControlResponse
 import network.marsys.smarthome.api.models.entity.CurtainEntityResponse
 import network.marsys.smarthome.api.models.entity.EntityResponse
@@ -100,9 +101,9 @@ val CurtainMapperTest by testSuite(
                 naming = EntityResponse.Naming(key = "curtain.living-room"),
                 state = CurtainEntityResponse.State(
                     control = CoverControlResponse(
-                        opened = true,
-                        movement = Direction.Idle.name,
-                        position = 50.0,
+                        opened = controllable(true),
+                        movement = controllable(Direction.Idle.name),
+                        position = controllable(50.0),
                     ),
                 ),
             )
@@ -118,8 +119,8 @@ val CurtainMapperTest by testSuite(
                 naming = EntityResponse.Naming(key = "curtain.living-room"),
                 state = CurtainEntityResponse.State(
                     control = CoverControlResponse(
-                        movement = Direction.Idle.name,
-                        opened = true,
+                        movement = controllable(Direction.Idle.name),
+                        opened = controllable(true),
                         position = null,
                     ),
                 ),

@@ -1,30 +1,13 @@
 config:
-  validation: true
-  warningsAsErrors: true
-  checkExhaustiveness: false
-  # when writing own rules with new properties, exclude the property path e.g.: ['my_rule_set', '.*>.*>[my_property]']
-  excludes: []
-
-processors:
-  active: true
-  exclude:
-  #  - 'DetektProgressListener'
-  # - 'KtFileCountProcessor'
-  # - 'PackageCountProcessor'
-  # - 'ClassCountProcessor'
-  # - 'FunctionCountProcessor'
-  # - 'PropertyCountProcessor'
-  # - 'ProjectComplexityProcessor'
-  # - 'ProjectCognitiveComplexityProcessor'
-  # - 'ProjectLLOCProcessor'
-  # - 'ProjectCLOCProcessor'
-  # - 'ProjectLOCProcessor'
-  # - 'ProjectSLOCProcessor'
-  # - 'LicenseHeaderLoaderExtension'
+    validation: true
+    warningsAsErrors: true
+    checkExhaustiveness: false
+    # when writing own rules with new properties, exclude the property path e.g.: ['my_rule_set', '.*>.*>[my_property]']
+    excludes: []
 
 console-reports:
-  active: true
-  exclude:
+    active: true
+    exclude:
 #     - 'ProjectStatisticsReport'
 #     - 'ComplexityReport'
 #     - 'NotificationReport'
@@ -63,10 +46,6 @@ naming:
     VariableNaming:
         privateVariablePattern: '[a-z][A-Za-z0-9]*'
 
-performance:
-    CouldBeSequence:
-        allowedOperations: 2
-
 potential-bugs:
     CastNullableToNonNullableType:
         ignorePlatformTypes: true
@@ -77,9 +56,13 @@ potential-bugs:
         allowSingleParamUse: false
         ignoreArgumentsMatchingNames: false
 
-style:
+standard-library:
     AlsoCouldBeApply:
         active: false
+    CouldBeSequence:
+        allowedOperations: 2
+
+style:
     BracesOnIfStatements:
         singleLine: 'always'
         multiLine: 'always'
@@ -93,19 +76,23 @@ style:
         includeLineWrapping: true
     ForbiddenComment:
         comments:
-          - reason: 'Forbidden FIXME todo marker in comment, please fix the problem.'
-            value: 'FIXME:'
-          - reason: 'Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code.'
-            value: 'STOPSHIP:'
-          - reason: 'Forbidden TODO todo marker in comment, please do the changes.'
-            value: 'TODO:'
-          - reason: 'Use @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) instead.'
-            value: '^private$'
+            - reason: 'Forbidden FIXME todo marker in comment, please fix the problem.'
+              value: 'FIXME:'
+            - reason: 'Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code.'
+              value: 'STOPSHIP:'
+            - reason: 'Forbidden TODO todo marker in comment, please do the changes.'
+              value: 'TODO:'
+            - reason: 'Use @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) instead.'
+              value: '^private$'
     ForbiddenSuppress:
         active: false
     MagicNumber:
         ignoreRanges: true
     MaxChainedCallsOnSameLine:
         maxChainedCalls: 3
+    UnnecessaryParentheses:
+        allowForUnclearPrecedence: true
     UseIfInsteadOfWhen:
+        active: false
+    OneTopLevelClassOrObjectPerFile:
         active: false

@@ -32,6 +32,8 @@ import network.marsys.smarthome.domain.capability.ScheduledMode
 import network.marsys.smarthome.domain.capability.TargetTemperature
 import network.marsys.smarthome.domain.capability.ThermostatMode
 import network.marsys.smarthome.domain.capability.ThermostatMode.Mode
+import network.marsys.smarthome.domain.capability.ThermostatStatus
+import network.marsys.smarthome.domain.capability.ThermostatStatus.Status
 import network.marsys.smarthome.domain.capability.WindowDetection
 import network.marsys.smarthome.domain.entity.Blind
 import network.marsys.smarthome.domain.entity.Camera
@@ -59,9 +61,10 @@ private val entities = listOf(
         identifier = EntityIdentifier("blind.living-room"),
         naming = Blind.naming(),
         state = Blind.State.Known(
-            control = Cover.Control.WithPosition(
-                position = required(Position(current = 50.percent)),
+            control = Cover.Control(
+                opened = required(Opened(current = true)),
                 movement = optional(Movement(current = Direction.Idle)),
+                position = optional(Position(current = 50.percent)),
             ),
         ),
     ),
@@ -76,9 +79,10 @@ private val entities = listOf(
         identifier = EntityIdentifier("curtain.living-room"),
         naming = Curtain.naming(),
         state = Curtain.State.Known(
-            control = Cover.Control.WithPosition(
-                position = required(Position(current = 50.percent)),
+            control = Cover.Control(
+                opened = required(Opened(current = true)),
                 movement = optional(Movement(current = Direction.Idle)),
+                position = optional(Position(current = 50.percent)),
             ),
         ),
     ),
@@ -101,7 +105,7 @@ private val entities = listOf(
         identifier = EntityIdentifier("shutter.living-room"),
         naming = Shutter.naming(),
         state = Shutter.State.Known(
-            control = Cover.Control.WithoutPosition(
+            control = Cover.Control(
                 opened = required(Opened(current = true)),
                 movement = optional(Movement(current = Direction.Idle)),
             ),
@@ -179,6 +183,7 @@ private val entities = listOf(
         state = Thermostat.State.Known(
             onOff = required(OnOff(current = true)),
             mode = required(ThermostatMode(current = Mode.Auto)),
+            status = required(ThermostatStatus(current = Status.Idle)),
             temperatures = Thermostat.Temperatures(
                 target = required(TargetTemperature(current = 22.0.celsius)),
                 current = required(

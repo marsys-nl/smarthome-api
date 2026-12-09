@@ -7,6 +7,7 @@ import dev.nmarsman.expect.assertions.hasMessage
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
 import dev.nmarsman.expect.assertions.isNull
+import dev.nmarsman.expect.assertions.isTrue
 import network.marsys.smarthome.api.models.entity.CoverControlResponse
 import network.marsys.smarthome.domain.capability.Capability
 import network.marsys.smarthome.domain.capability.Capability.Companion.optional
@@ -25,31 +26,33 @@ val CoverControlMapperTest by testSuite(
         name = "Map cover control to API model",
     ) {
         test(name = "Mapping cover control with position succeeds - all capabilities present") {
-            val source = Cover.Control.WithPosition(
-                position = required(Position(current = 50.percent)),
+            val source = Cover.Control(
+                opened = required(Opened(current = true)),
+                position = optional(Position(current = 50.percent)),
                 movement = optional(Movement(current = Idle)),
             )
 
             expectThat(CoverControlApiMapper.invoke(source))
                 .with(CoverControlResponse::movement) { isEqualTo(Idle.name) }
-                .with(CoverControlResponse::opened) { isNull() }
+                .with(CoverControlResponse::opened) { isTrue() }
                 .with(CoverControlResponse::position) { isEqualTo(50.0) }
         }
 
         test(name = "Mapping cover control with position succeeds - only required capabilities present") {
-            val source = Cover.Control.WithPosition(
-                position = required(Position(current = 50.percent)),
+            val source = Cover.Control(
+                opened = required(Opened(current = true)),
+                position = optional(Position(current = 50.percent)),
                 movement = optional(null),
             )
 
             expectThat(CoverControlApiMapper.invoke(source))
                 .with(CoverControlResponse::movement) { isNull() }
-                .with(CoverControlResponse::opened) { isNull() }
+                .with(CoverControlResponse::opened) { isTrue() }
                 .with(CoverControlResponse::position) { isEqualTo(50.0) }
         }
 
         test(name = "Mapping cover control without position succeeds - all capabilities present") {
-            val source = Cover.Control.WithoutPosition(
+            val source = Cover.Control(
                 opened = required(Opened(current = true)),
                 movement = optional(Movement(current = Idle)),
             )
@@ -61,7 +64,7 @@ val CoverControlMapperTest by testSuite(
         }
 
         test(name = "Mapping cover control without position succeeds - only required capabilities present") {
-            val source = Cover.Control.WithoutPosition(
+            val source = Cover.Control(
                 opened = required(Opened(current = true)),
                 movement = optional(null),
             )
@@ -78,30 +81,30 @@ val CoverControlMapperTest by testSuite(
     ) {
         test(name = "Mapping cover control with position succeeds - all capabilities present") {
             val source = CoverControlResponse(
+                opened = true,
                 movement = Idle.name,
-                opened = null,
                 position = 50.0,
             )
 
             expectThat(CoverControlDomainMapper.invoke(source))
-                .isA<Cover.Control.WithPosition>()
-                .with(Cover.Control.WithPosition::movement) { isA<Capability.Available<*>>() }
-                .with(Cover.Control.WithPosition::opened) { isA<Capability.Computed<*>>() }
-                .with(Cover.Control.WithPosition::position) { isA<Capability.Required<*>>() }
+                .isA<Cover.Control>()
+                .with(Cover.Control::opened) { isA<Capability.Required<*>>() }
+                .with(Cover.Control::movement) { isA<Capability.Available<*>>() }
+                .with(Cover.Control::position) { isA<Capability.Available<*>>() }
         }
 
         test(name = "Mapping cover control with position succeeds - only required capabilities present") {
             val source = CoverControlResponse(
+                opened = true,
                 movement = null,
-                opened = null,
                 position = 50.0,
             )
 
             expectThat(CoverControlDomainMapper.invoke(source))
-                .isA<Cover.Control.WithPosition>()
-                .with(Cover.Control.WithPosition::movement) { isA<Capability.Unsupported>() }
-                .with(Cover.Control.WithPosition::opened) { isA<Capability.Computed<*>>() }
-                .with(Cover.Control.WithPosition::position) { isA<Capability.Required<*>>() }
+                .isA<Cover.Control>()
+                .with(Cover.Control::opened) { isA<Capability.Required<*>>() }
+                .with(Cover.Control::movement) { isA<Capability.Unsupported>() }
+                .with(Cover.Control::position) { isA<Capability.Available<*>>() }
         }
 
         test(name = "Mapping cover control without position succeeds - all capabilities present") {
@@ -112,10 +115,10 @@ val CoverControlMapperTest by testSuite(
             )
 
             expectThat(CoverControlDomainMapper.invoke(source))
-                .isA<Cover.Control.WithoutPosition>()
-                .with(Cover.Control.WithoutPosition::movement) { isA<Capability.Available<*>>() }
-                .with(Cover.Control.WithoutPosition::opened) { isA<Capability.Required<*>>() }
-                .with(Cover.Control.WithoutPosition::position) { isA<Capability.Unsupported>() }
+                .isA<Cover.Control>()
+                .with(Cover.Control::opened) { isA<Capability.Required<*>>() }
+                .with(Cover.Control::movement) { isA<Capability.Available<*>>() }
+                .with(Cover.Control::position) { isA<Capability.Unsupported>() }
         }
 
         test(name = "Mapping cover control without position succeeds - only required capabilities present") {
@@ -126,32 +129,10 @@ val CoverControlMapperTest by testSuite(
             )
 
             expectThat(CoverControlDomainMapper.invoke(source))
-                .isA<Cover.Control.WithoutPosition>()
-                .with(Cover.Control.WithoutPosition::movement) { isA<Capability.Unsupported>() }
-                .with(Cover.Control.WithoutPosition::opened) { isA<Capability.Required<*>>() }
-                .with(Cover.Control.WithoutPosition::position) { isA<Capability.Unsupported>() }
-        }
-
-        test(name = "Mapping cover control fails when both position and opened capabilities are present") {
-            val source = CoverControlResponse(
-                movement = null,
-                opened = true,
-                position = 50.0,
-            )
-
-            expectThrows<IllegalStateException> { CoverControlDomainMapper.invoke(source) }
-                .hasMessage("Invalid cover control response: both position and opened cannot be present")
-        }
-
-        test(name = "Mapping cover control fails when all capabilities are missing") {
-            val source = CoverControlResponse(
-                movement = null,
-                opened = null,
-                position = null,
-            )
-
-            expectThrows<IllegalStateException> { CoverControlDomainMapper.invoke(source) }
-                .hasMessage("Invalid cover control response: either position or opened must be present")
+                .isA<Cover.Control>()
+                .with(Cover.Control::opened) { isA<Capability.Required<*>>() }
+                .with(Cover.Control::movement) { isA<Capability.Unsupported>() }
+                .with(Cover.Control::position) { isA<Capability.Unsupported>() }
         }
     }
 }

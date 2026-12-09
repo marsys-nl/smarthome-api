@@ -49,8 +49,8 @@ val CurtainEntityResponseSnapshotTest by testSuite(
                     |    },
                     |    "state": {
                     |        "control": {
-                    |            "movement": "Idle",
                     |            "opened": true,
+                    |            "movement": "Idle",
                     |            "position": 50.0
                     |        }
                     |    }

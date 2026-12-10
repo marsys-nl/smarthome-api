@@ -9,7 +9,7 @@ import network.marsys.smarthome.domain.capability.ThermostatMode
 import network.marsys.smarthome.domain.capability.ThermostatStatus
 
 object ThermostatStatusApiMapper : Mapper<ThermostatStatus, ThermostatEntityResponse.Status> {
-    override fun invoke(source: ThermostatStatus) = when (source.current) {
+    override fun invoke(source: ThermostatStatus): ThermostatEntityResponse.Status = when (source.current) {
         ThermostatStatus.Status.Idle -> ThermostatEntityResponse.Status.Idle
         ThermostatStatus.Status.Heating -> ThermostatEntityResponse.Status.Heating
         ThermostatStatus.Status.Cooling -> ThermostatEntityResponse.Status.Cooling

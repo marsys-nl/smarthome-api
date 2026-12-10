@@ -1,6 +1,6 @@
 [versions]
 smarthome-api = "2026.12.1-SNAPSHOT"
-smarthome-domain = "2026.12"
+smarthome-domain = "2026.12.1"
 
 detekt = "2.0.0-alpha.7"
 

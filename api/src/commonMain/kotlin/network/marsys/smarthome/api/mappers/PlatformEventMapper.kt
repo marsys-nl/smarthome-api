@@ -11,6 +11,7 @@ object PlatformEventApiMapper : Mapper<PlatformEvent, PlatformEventMessage> {
     override fun invoke(source: PlatformEvent): PlatformEventMessage =
         when (source) {
             is PlatformEvent.CapabilityUpdated -> CapabilityUpdatedApiMapper.invoke(source)
+            is PlatformEvent.EntityUpdated -> EntityUpdatedApiMapper.invoke(source)
         }
 }
 
@@ -18,6 +19,7 @@ object PlatformEventDomainMapper : Mapper<PlatformEventMessage, PlatformEvent> {
     override fun invoke(source: PlatformEventMessage): PlatformEvent =
         when (source) {
             is PlatformEventMessage.CapabilityUpdated -> CapabilityUpdatedDomainMapper.invoke(source)
+            is PlatformEventMessage.EntityUpdated -> EntityUpdatedDomainMapper.invoke(source)
         }
 }
 
@@ -37,6 +39,22 @@ private object CapabilityUpdatedDomainMapper :
         PlatformEvent.CapabilityUpdated(
             identifier = EntityIdentifier(source.identifier),
             capability = CapabilityDomainMapper.invoke(source = source.capability),
+            occurredAt = Instant.parse(source.occurredAt),
+        )
+}
+
+private object EntityUpdatedApiMapper : Mapper<PlatformEvent.EntityUpdated, PlatformEventMessage.EntityUpdated> {
+    override fun invoke(source: PlatformEvent.EntityUpdated): PlatformEventMessage.EntityUpdated =
+        PlatformEventMessage.EntityUpdated(
+            entity = EntityApiMapper.invoke(source = source.entity),
+            occurredAt = source.occurredAt.toString(),
+        )
+}
+
+private object EntityUpdatedDomainMapper : Mapper<PlatformEventMessage.EntityUpdated, PlatformEvent.EntityUpdated> {
+    override fun invoke(source: PlatformEventMessage.EntityUpdated): PlatformEvent.EntityUpdated =
+        PlatformEvent.EntityUpdated(
+            entity = EntityDomainMapper.invoke(source = source.entity),
             occurredAt = Instant.parse(source.occurredAt),
         )
 }

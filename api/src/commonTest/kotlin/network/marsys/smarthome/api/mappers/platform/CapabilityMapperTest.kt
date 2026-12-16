@@ -7,6 +7,7 @@ import dev.nmarsman.expect.assertions.hasMessage
 import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
 import network.marsys.smarthome.api.models.platform.CapabilityMessage
+import network.marsys.smarthome.api.models.platform.ContextElementMessage
 import network.marsys.smarthome.api.models.platform.ContextMessage
 import network.marsys.smarthome.domain.capability.Brightness
 import network.marsys.smarthome.domain.capability.ChildLock
@@ -22,7 +23,10 @@ import network.marsys.smarthome.domain.capability.TargetTemperature
 import network.marsys.smarthome.domain.capability.ThermostatMode
 import network.marsys.smarthome.domain.capability.ThermostatStatus
 import network.marsys.smarthome.domain.capability.WindowDetection
+import network.marsys.smarthome.domain.entity.System
+import network.marsys.smarthome.domain.entity.Thermostat
 import network.marsys.smarthome.domain.entity.formattedName
+import network.marsys.smarthome.domain.unit.Celsius
 import network.marsys.smarthome.domain.unit.Quantity
 import network.marsys.smarthome.domain.unit.celsius
 import network.marsys.smarthome.domain.unit.gigabytes
@@ -97,6 +101,49 @@ val CapabilityMapperTest by testSuite(
                         .isA<CapabilityMessage.EnumValue>()
                 }
             }
+    }
+
+    testSuite(
+        name = "Mapping thermostat related capabilities",
+    ) {
+        listOf(
+            "Idle" to ThermostatStatus.Status.Idle,
+            "Heating" to ThermostatStatus.Status.Heating,
+            "Cooling" to ThermostatStatus.Status.Cooling,
+            "Off" to ThermostatStatus.Status.Off,
+        ).forEach { (name, status) ->
+            test(name = "Mapping thermostat status $status should preserve its value") {
+                val capability = ThermostatStatus(current = status)
+
+                val message = CapabilityApiMapper.invoke(
+                    source = capability,
+                )
+
+                expectThat(message)
+                    .isA<CapabilityMessage.EnumValue>()
+                    .get(CapabilityMessage.EnumValue::current)
+                    .isEqualTo(name)
+
+                expectThat(CapabilityDomainMapper.invoke(source = message))
+                    .isEqualTo(capability)
+            }
+        }
+
+        test(name = "Mapping a measured temperature should preserve its precision") {
+            val message = CapabilityMessage.DoubleValue(
+                type = "measureTemperature",
+                context = ContextMessage(
+                    elements = listOf(ContextElementMessage.TemperatureType.Current),
+                ),
+                current = 21.3,
+            )
+
+            expectThat(CapabilityDomainMapper.invoke(source = message))
+                .isA<MeasureTemperature>()
+                .get(MeasureTemperature::current)
+                .get { (this into Celsius).value }
+                .isEqualTo(21.3, tolerance = 1e-8)
+        }
     }
 
     testSuite(
@@ -190,6 +237,49 @@ val CapabilityMapperTest by testSuite(
 
             expectThrows<IllegalArgumentException> { CapabilityDomainMapper.invoke(source = message) }
                 .hasMessage("Unknown capability type: 'unknown'")
+        }
+    }
+
+    testSuite(
+        name = "Mapping contextual capabilities",
+    ) {
+        val examples = listOf(
+            MeasureDataSize(
+                current = 10.gigabytes,
+                context = System.MemoryType.Total,
+            ),
+            MeasureDataSize(
+                current = 5.gigabytes,
+                context = System.MemoryType.Available,
+            ),
+            MeasureDataSize(
+                current = 2.gigabytes,
+                context = System.MemoryType.SwapTotal,
+            ),
+            MeasureDataSize(
+                current = 1.gigabytes,
+                context = System.MemoryType.SwapAvailable,
+            ),
+            MeasureTemperature(
+                current = 21.5.celsius,
+                context = Thermostat.TemperatureType.Current,
+            ),
+            MeasureTemperature(
+                current = 5.celsius,
+                context = Thermostat.TemperatureType.Outdoor,
+            ),
+        )
+
+        examples.forEach { capability ->
+            test(name = "Mapping ${capability::class.formattedName} with context ${capability.context} should preserve its context") {
+                val message = CapabilityApiMapper.invoke(
+                    source = capability,
+                )
+
+                expectThat(
+                    CapabilityDomainMapper.invoke(source = message),
+                ).isEqualTo(capability)
+            }
         }
     }
 }

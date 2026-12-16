@@ -65,38 +65,51 @@ internal object CapabilityApiMapper : Mapper<Capability<*, *>, CapabilityMessage
 }
 
 internal object CapabilityDomainMapper : Mapper<CapabilityMessage, Capability<*, *>> {
-    override fun invoke(source: CapabilityMessage): Capability<*, *> =
-        when (source) {
-            is CapabilityMessage.BooleanValue -> source.map()
-            is CapabilityMessage.DoubleValue -> source.map()
-            is CapabilityMessage.EnumValue -> source.map()
-        }
+    override fun invoke(source: CapabilityMessage): Capability<*, *> {
+        val context = ContextDomainMapper.invoke(source = source.context)
 
-    private fun CapabilityMessage.BooleanValue.map(): Capability<*, *> =
+        return when (source) {
+            is CapabilityMessage.BooleanValue -> source.map(context = context)
+            is CapabilityMessage.DoubleValue -> source.map(context = context)
+            is CapabilityMessage.EnumValue -> source.map(context = context)
+        }
+    }
+
+    private fun CapabilityMessage.BooleanValue.map(context: Capability.Context): Capability<*, *> =
         when (type) {
-            "childLock" -> ChildLock(current = current)
-            "onOff" -> OnOff(current = current)
-            "opened" -> Opened(current = current)
-            "scheduledMode" -> ScheduledMode(current = current)
-            "windowDetection" -> WindowDetection(current = current)
+            "childLock" -> ChildLock(current = current, context = context)
+            "onOff" -> OnOff(current = current, context = context)
+            "opened" -> Opened(current = current, context = context)
+            "scheduledMode" -> ScheduledMode(current = current, context = context)
+            "windowDetection" -> WindowDetection(current = current, context = context)
             else -> throw IllegalArgumentException("Unknown capability type: '$type'")
         }
 
-    private fun CapabilityMessage.DoubleValue.map(): Capability<*, *> =
+    private fun CapabilityMessage.DoubleValue.map(context: Capability.Context): Capability<*, *> =
         when (type) {
-            "brightness" -> Brightness(current = current.percent)
-            "measureDataSize" -> MeasureDataSize(current = current.bytes)
-            "measureLoad" -> MeasureLoad(current = current.percent)
-            "measureTemperature" -> MeasureTemperature(current = current.celsius)
-            "position" -> Position(current = current.percent)
-            "targetTemperature" -> TargetTemperature(current = current.celsius)
+            "brightness" -> Brightness(current = current.percent, context = context)
+            "measureDataSize" -> MeasureDataSize(current = current.bytes, context = context)
+            "measureLoad" -> MeasureLoad(current = current.percent, context = context)
+            "measureTemperature" -> MeasureTemperature(current = current.celsius, context = context)
+            "position" -> Position(current = current.percent, context = context)
+            "targetTemperature" -> TargetTemperature(current = current.celsius, context = context)
             else -> throw IllegalArgumentException("Unknown capability type: '$type'")
         }
 
-    private fun CapabilityMessage.EnumValue.map(): Capability<*, *> =
+    private fun CapabilityMessage.EnumValue.map(context: Capability.Context): Capability<*, *> =
         when (type) {
-            "movement" -> Movement(current = Movement.Direction.valueOf(current))
-            "thermostatMode" -> ThermostatMode(current = ThermostatMode.Mode.valueOf(current))
+            "movement" -> Movement(current = Movement.Direction.valueOf(current), context = context)
+            "thermostatMode" -> ThermostatMode(current = ThermostatMode.Mode.valueOf(current), context = context)
+            "thermostatStatus" -> ThermostatStatus(current = thermostatStatusValueOf(current), context = context)
             else -> throw IllegalArgumentException("Unknown capability type: '$type'")
+        }
+
+    private fun thermostatStatusValueOf(value: String): ThermostatStatus.Status =
+        when (value) {
+            "Idle" -> ThermostatStatus.Status.Idle
+            "Heating" -> ThermostatStatus.Status.Heating
+            "Cooling" -> ThermostatStatus.Status.Cooling
+            "Off" -> ThermostatStatus.Status.Off
+            else -> throw IllegalArgumentException("Unknown thermostat status value: '$value'")
         }
 }

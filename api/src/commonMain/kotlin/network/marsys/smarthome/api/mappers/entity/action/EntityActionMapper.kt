@@ -3,9 +3,12 @@ package network.marsys.smarthome.api.mappers.entity.action
 import network.marsys.smarthome.api.mappers.Mapper
 import network.marsys.smarthome.api.models.entity.action.EntityActionRequest
 import network.marsys.smarthome.domain.capability.Brightness
+import network.marsys.smarthome.domain.capability.ChildLock
 import network.marsys.smarthome.domain.capability.Movement
 import network.marsys.smarthome.domain.capability.OnOff
+import network.marsys.smarthome.domain.capability.ScheduledMode
 import network.marsys.smarthome.domain.capability.TargetTemperature
+import network.marsys.smarthome.domain.capability.WindowDetection
 import network.marsys.smarthome.domain.entity.Entity
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.domain.unit.celsius
@@ -51,6 +54,36 @@ object EntityActionApiMapper : Mapper<Entity.Action, EntityActionRequest?> {
                     temperature = source.temperature.value,
                 )
 
+            is ChildLock.Toggle.On ->
+                EntityActionRequest.EnableChildLock(
+                    entity = source.entity.value,
+                )
+
+            is ChildLock.Toggle.Off ->
+                EntityActionRequest.DisableChildLock(
+                    entity = source.entity.value,
+                )
+
+            is ScheduledMode.Toggle.On ->
+                EntityActionRequest.EnableScheduledMode(
+                    entity = source.entity.value,
+                )
+
+            is ScheduledMode.Toggle.Off ->
+                EntityActionRequest.DisableScheduledMode(
+                    entity = source.entity.value,
+                )
+
+            is WindowDetection.Toggle.On ->
+                EntityActionRequest.EnableWindowDetection(
+                    entity = source.entity.value,
+                )
+
+            is WindowDetection.Toggle.Off ->
+                EntityActionRequest.DisableWindowDetection(
+                    entity = source.entity.value,
+                )
+
             else -> null
         }
 }
@@ -93,6 +126,36 @@ object EntityActionDomainMapper : Mapper<EntityActionRequest, Entity.Action> {
                 TargetTemperature.SetTargetTemperature(
                     entity = EntityIdentifier(source.entity),
                     temperature = source.temperature.celsius,
+                )
+
+            is EntityActionRequest.EnableChildLock ->
+                ChildLock.Toggle.On(
+                    entity = EntityIdentifier(source.entity),
+                )
+
+            is EntityActionRequest.DisableChildLock ->
+                ChildLock.Toggle.Off(
+                    entity = EntityIdentifier(source.entity),
+                )
+
+            is EntityActionRequest.EnableScheduledMode ->
+                ScheduledMode.Toggle.On(
+                    entity = EntityIdentifier(source.entity),
+                )
+
+            is EntityActionRequest.DisableScheduledMode ->
+                ScheduledMode.Toggle.Off(
+                    entity = EntityIdentifier(source.entity),
+                )
+
+            is EntityActionRequest.EnableWindowDetection ->
+                WindowDetection.Toggle.On(
+                    entity = EntityIdentifier(source.entity),
+                )
+
+            is EntityActionRequest.DisableWindowDetection ->
+                WindowDetection.Toggle.Off(
+                    entity = EntityIdentifier(source.entity),
                 )
         }
 }

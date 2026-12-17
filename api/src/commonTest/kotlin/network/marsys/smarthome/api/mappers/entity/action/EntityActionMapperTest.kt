@@ -7,9 +7,12 @@ import dev.nmarsman.expect.assertions.isEqualTo
 import dev.nmarsman.expect.assertions.isNull
 import network.marsys.smarthome.api.models.entity.action.EntityActionRequest
 import network.marsys.smarthome.domain.capability.Brightness
+import network.marsys.smarthome.domain.capability.ChildLock
 import network.marsys.smarthome.domain.capability.Movement
 import network.marsys.smarthome.domain.capability.OnOff
+import network.marsys.smarthome.domain.capability.ScheduledMode
 import network.marsys.smarthome.domain.capability.TargetTemperature
+import network.marsys.smarthome.domain.capability.WindowDetection
 import network.marsys.smarthome.domain.entity.Entity
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.domain.entity.Thermostat
@@ -89,6 +92,60 @@ val EntityActionMapperTest by testSuite(
                 .isA<EntityActionRequest.SetTargetTemperature>()
                 .get(EntityActionRequest.SetTargetTemperature::temperature)
                 .isEqualTo(22.0)
+        }
+
+        test(name = "Mapping enable child lock action to API model") {
+            val action = ChildLock.Toggle.On(
+                entity = EntityIdentifier("thermostat.office"),
+            )
+
+            expectThat(EntityActionApiMapper.invoke(source = action))
+                .isA<EntityActionRequest.EnableChildLock>()
+        }
+
+        test(name = "Mapping disable child lock action to API model") {
+            val action = ChildLock.Toggle.Off(
+                entity = EntityIdentifier("thermostat.office"),
+            )
+
+            expectThat(EntityActionApiMapper.invoke(source = action))
+                .isA<EntityActionRequest.DisableChildLock>()
+        }
+
+        test(name = "Mapping enable scheduled mode action to API model") {
+            val action = ScheduledMode.Toggle.On(
+                entity = EntityIdentifier("thermostat.office"),
+            )
+
+            expectThat(EntityActionApiMapper.invoke(source = action))
+                .isA<EntityActionRequest.EnableScheduledMode>()
+        }
+
+        test(name = "Mapping disable scheduled mode action to API model") {
+            val action = ScheduledMode.Toggle.Off(
+                entity = EntityIdentifier("thermostat.office"),
+            )
+
+            expectThat(EntityActionApiMapper.invoke(source = action))
+                .isA<EntityActionRequest.DisableScheduledMode>()
+        }
+
+        test(name = "Mapping enable window detection action to API model") {
+            val action = WindowDetection.Toggle.On(
+                entity = EntityIdentifier("thermostat.office"),
+            )
+
+            expectThat(EntityActionApiMapper.invoke(source = action))
+                .isA<EntityActionRequest.EnableWindowDetection>()
+        }
+
+        test(name = "Mapping disable window detection action to API model") {
+            val action = WindowDetection.Toggle.Off(
+                entity = EntityIdentifier("thermostat.office"),
+            )
+
+            expectThat(EntityActionApiMapper.invoke(source = action))
+                .isA<EntityActionRequest.DisableWindowDetection>()
         }
     }
 
@@ -180,6 +237,72 @@ val EntityActionMapperTest by testSuite(
                 .with(TargetTemperature.SetTargetTemperature::temperature) {
                     isEqualTo(22.5.celsius)
                 }
+        }
+
+        test(name = "Mapping enable child lock action request to domain model") {
+            val request = EntityActionRequest.EnableChildLock(
+                entity = "thermostat.office",
+            )
+
+            expectThat(EntityActionDomainMapper.invoke(source = request))
+                .isA<ChildLock.Toggle.On>()
+                .get(ChildLock.Toggle.On::entity)
+                .isEqualTo(EntityIdentifier("thermostat.office"))
+        }
+
+        test(name = "Mapping disable child lock action request to domain model") {
+            val request = EntityActionRequest.DisableChildLock(
+                entity = "thermostat.office",
+            )
+
+            expectThat(EntityActionDomainMapper.invoke(source = request))
+                .isA<ChildLock.Toggle.Off>()
+                .get(ChildLock.Toggle.Off::entity)
+                .isEqualTo(EntityIdentifier("thermostat.office"))
+        }
+
+        test(name = "Mapping enable scheduled mode action request to domain model") {
+            val request = EntityActionRequest.EnableScheduledMode(
+                entity = "thermostat.office",
+            )
+
+            expectThat(EntityActionDomainMapper.invoke(source = request))
+                .isA<ScheduledMode.Toggle.On>()
+                .get(ScheduledMode.Toggle.On::entity)
+                .isEqualTo(EntityIdentifier("thermostat.office"))
+        }
+
+        test(name = "Mapping disable scheduled mode action request to domain model") {
+            val request = EntityActionRequest.DisableScheduledMode(
+                entity = "thermostat.office",
+            )
+
+            expectThat(EntityActionDomainMapper.invoke(source = request))
+                .isA<ScheduledMode.Toggle.Off>()
+                .get(ScheduledMode.Toggle.Off::entity)
+                .isEqualTo(EntityIdentifier("thermostat.office"))
+        }
+
+        test(name = "Mapping enable window detection action request to domain model") {
+            val request = EntityActionRequest.EnableWindowDetection(
+                entity = "thermostat.office",
+            )
+
+            expectThat(EntityActionDomainMapper.invoke(source = request))
+                .isA<WindowDetection.Toggle.On>()
+                .get(WindowDetection.Toggle.On::entity)
+                .isEqualTo(EntityIdentifier("thermostat.office"))
+        }
+
+        test(name = "Mapping disable window detection action request to domain model") {
+            val request = EntityActionRequest.DisableWindowDetection(
+                entity = "thermostat.office",
+            )
+
+            expectThat(EntityActionDomainMapper.invoke(source = request))
+                .isA<WindowDetection.Toggle.Off>()
+                .get(WindowDetection.Toggle.Off::entity)
+                .isEqualTo(EntityIdentifier("thermostat.office"))
         }
     }
 

@@ -54,4 +54,40 @@ sealed interface EntityActionRequest {
     data class TurnOff(
         override val entity: String,
     ) : EntityActionRequest
+
+    @Serializable
+    @SerialName("child-lock.on")
+    data class EnableChildLock(
+        override val entity: String,
+    ) : EntityActionRequest
+
+    @Serializable
+    @SerialName("child-lock.off")
+    data class DisableChildLock(
+        override val entity: String,
+    ) : EntityActionRequest
+
+    @Serializable
+    @SerialName("scheduled-mode.on")
+    data class EnableScheduledMode(
+        override val entity: String,
+    ) : EntityActionRequest
+
+    @Serializable
+    @SerialName("scheduled-mode.off")
+    data class DisableScheduledMode(
+        override val entity: String,
+    ) : EntityActionRequest
+
+    @Serializable
+    @SerialName("window-detection.on")
+    data class EnableWindowDetection(
+        override val entity: String,
+    ) : EntityActionRequest
+
+    @Serializable
+    @SerialName("window-detection.off")
+    data class DisableWindowDetection(
+        override val entity: String,
+    ) : EntityActionRequest
 }

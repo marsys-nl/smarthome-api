@@ -6,6 +6,7 @@ import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
 import dev.nmarsman.expect.assertions.isNull
 import network.marsys.smarthome.api.helper.readOnly
+import network.marsys.smarthome.api.mappers.QuantityCapabilityApiMapper
 import network.marsys.smarthome.api.models.capability.CapabilityOrigin
 import network.marsys.smarthome.domain.capability.Brightness
 import network.marsys.smarthome.domain.capability.Capability
@@ -54,7 +55,7 @@ val CapabilityConstraintMapperTest by testSuite(
             expectThat(
                 CapabilityConstraintApiMapper.invoke(
                     source = source,
-                    mapper = BrightnessApiMapper,
+                    mapper = QuantityCapabilityApiMapper,
                 ),
             ).isEqualTo(
                 readOnly(
@@ -67,7 +68,7 @@ val CapabilityConstraintMapperTest by testSuite(
         test(name = "Mapping succeeds with missing optional capability") {
             val source: Capability.Optional<Brightness> = optional(null)
 
-            expectThat(CapabilityConstraintApiMapper.invoke(source, mapper = BrightnessApiMapper))
+            expectThat(CapabilityConstraintApiMapper.invoke(source, mapper = QuantityCapabilityApiMapper))
                 .isNull()
         }
     }

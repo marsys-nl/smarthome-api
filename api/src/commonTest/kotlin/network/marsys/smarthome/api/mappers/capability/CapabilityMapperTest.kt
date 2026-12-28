@@ -1,4 +1,4 @@
-package network.marsys.smarthome.api.mappers.platform
+package network.marsys.smarthome.api.mappers.capability
 
 import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
@@ -27,6 +27,7 @@ import network.marsys.smarthome.domain.entity.System
 import network.marsys.smarthome.domain.entity.Thermostat
 import network.marsys.smarthome.domain.entity.formattedName
 import network.marsys.smarthome.domain.unit.Celsius
+import network.marsys.smarthome.domain.unit.Kelvin
 import network.marsys.smarthome.domain.unit.Quantity
 import network.marsys.smarthome.domain.unit.celsius
 import network.marsys.smarthome.domain.unit.gigabytes

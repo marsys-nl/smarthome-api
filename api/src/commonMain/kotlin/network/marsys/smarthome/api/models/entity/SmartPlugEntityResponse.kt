@@ -14,5 +14,7 @@ data class SmartPlugEntityResponse(
     @Serializable
     data class State(
         val onOff: CapabilityValue.Simple<Boolean>,
+        val power: CapabilityValue.Simple<Double>? = null,
+        val energy: CapabilityValue.Simple<Double>? = null,
     ) : EntityResponse.State
 }

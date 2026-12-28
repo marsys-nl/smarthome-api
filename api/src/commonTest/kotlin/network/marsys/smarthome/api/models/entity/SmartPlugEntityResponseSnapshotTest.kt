@@ -10,6 +10,7 @@ import dev.nmarsman.expect.assertions.isNull
 import kotlinx.serialization.json.Json
 import network.marsys.smarthome.api.apiModuleSerializersModule
 import network.marsys.smarthome.api.helper.controllable
+import network.marsys.smarthome.api.helper.readOnly
 
 val SmartPlugEntityResponseSnapshotTest by testSuite(
     name = "Smart plug entity response snapshot tests",
@@ -28,6 +29,8 @@ val SmartPlugEntityResponseSnapshotTest by testSuite(
             ),
             state = SmartPlugEntityResponse.State(
                 onOff = controllable(true),
+                power = readOnly(100.0),
+                energy = readOnly(1000.0),
             ),
         )
 
@@ -47,6 +50,16 @@ val SmartPlugEntityResponseSnapshotTest by testSuite(
                     |            "current": true,
                     |            "origin": "reported",
                     |            "control": "controllable"
+                    |        },
+                    |        "power": {
+                    |            "current": 100.0,
+                    |            "origin": "reported",
+                    |            "control": "read-only"
+                    |        },
+                    |        "energy": {
+                    |            "current": 1000.0,
+                    |            "origin": "reported",
+                    |            "control": "read-only"
                     |        }
                     |    }
                     |}
@@ -92,6 +105,16 @@ val SmartPlugEntityResponseSnapshotTest by testSuite(
             |            "current": true,
             |            "origin": "reported",
             |            "control": "controllable"
+            |        },
+            |        "power": {
+            |            "current": 100.0,
+            |            "origin": "reported",
+            |            "control": "read-only"
+            |        },
+            |        "energy": {
+            |            "current": 1000.0,
+            |            "origin": "reported",
+            |            "control": "read-only"
             |        }
             |    }
             |}

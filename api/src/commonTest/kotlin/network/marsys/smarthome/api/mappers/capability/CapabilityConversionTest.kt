@@ -1,10 +1,7 @@
-package network.marsys.smarthome.api.mappers.platform
+package network.marsys.smarthome.api.mappers.capability
 
 import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
-import dev.nmarsman.expect.api.expectThrows
-import dev.nmarsman.expect.assertions.hasMessage
-import dev.nmarsman.expect.assertions.isA
 import dev.nmarsman.expect.assertions.isEqualTo
 import kotlinx.serialization.json.Json
 import network.marsys.smarthome.api.models.platform.CapabilityMessage
@@ -13,7 +10,9 @@ import network.marsys.smarthome.api.models.platform.ContextMessage
 import network.marsys.smarthome.domain.capability.Brightness
 import network.marsys.smarthome.domain.capability.ChildLock
 import network.marsys.smarthome.domain.capability.MeasureDataSize
+import network.marsys.smarthome.domain.capability.MeasureEnergy
 import network.marsys.smarthome.domain.capability.MeasureLoad
+import network.marsys.smarthome.domain.capability.MeasurePower
 import network.marsys.smarthome.domain.capability.MeasureTemperature
 import network.marsys.smarthome.domain.capability.Movement
 import network.marsys.smarthome.domain.capability.OnOff
@@ -24,14 +23,12 @@ import network.marsys.smarthome.domain.capability.TargetTemperature
 import network.marsys.smarthome.domain.capability.ThermostatMode
 import network.marsys.smarthome.domain.capability.ThermostatStatus
 import network.marsys.smarthome.domain.capability.WindowDetection
-import network.marsys.smarthome.domain.entity.System
 import network.marsys.smarthome.domain.entity.System.MemoryType
-import network.marsys.smarthome.domain.entity.Thermostat
-import network.marsys.smarthome.domain.entity.formattedName
-import network.marsys.smarthome.domain.unit.Celsius
-import network.marsys.smarthome.domain.unit.Quantity
+import network.marsys.smarthome.domain.unit.Kelvin
 import network.marsys.smarthome.domain.unit.celsius
 import network.marsys.smarthome.domain.unit.gigabytes
+import network.marsys.smarthome.domain.unit.joules
+import network.marsys.smarthome.domain.unit.kilowatts
 import network.marsys.smarthome.domain.unit.percent
 
 val CapabilityConversionTest by testSuite(
@@ -65,6 +62,15 @@ val CapabilityConversionTest by testSuite(
                 current = 1.0E10,
             ),
 
+        MeasureEnergy(current = 90_000.joules) to
+            CapabilityMessage.DoubleValue(
+                type = "measureEnergy",
+                context = ContextMessage(
+                    elements = emptyList(),
+                ),
+                current = 90_000.0,
+            ),
+
         MeasureLoad(current = 10.percent) to
             CapabilityMessage.DoubleValue(
                 type = "measureLoad",
@@ -72,6 +78,15 @@ val CapabilityConversionTest by testSuite(
                     elements = emptyList(),
                 ),
                 current = 10.0,
+            ),
+
+        MeasurePower(current = 2.5.kilowatts) to
+            CapabilityMessage.DoubleValue(
+                type = "measurePower",
+                context = ContextMessage(
+                    elements = emptyList(),
+                ),
+                current = 2_500.0,
             ),
 
         MeasureTemperature(current = 21.celsius) to

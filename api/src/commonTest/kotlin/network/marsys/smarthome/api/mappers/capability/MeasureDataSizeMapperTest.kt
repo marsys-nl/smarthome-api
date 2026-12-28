@@ -11,17 +11,6 @@ val MeasureDataSizeMapperTest by testSuite(
     name = "Measure data size capability mapper tests",
 ) {
     testSuite(
-        name = "Map measure data size to API model",
-    ) {
-        test(name = "Mapping succeeds when measure data size is present") {
-            val source = MeasureDataSize(current = 50.0.gigabytes)
-
-            expectThat(MeasureDataSizeApiMapper.invoke(source))
-                .isEqualTo(5.0e10)
-        }
-    }
-
-    testSuite(
         name = "Map API model to measure data size",
     ) {
         test(name = "Mapping succeeds when value is present") {

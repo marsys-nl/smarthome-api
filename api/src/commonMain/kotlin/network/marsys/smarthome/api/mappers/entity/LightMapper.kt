@@ -4,7 +4,7 @@ import network.marsys.smarthome.api.mappers.EntityIdentifierApiMapper
 import network.marsys.smarthome.api.mappers.EntityNamingApiMapper
 import network.marsys.smarthome.api.mappers.EntityNamingDomainMapper
 import network.marsys.smarthome.api.mappers.Mapper
-import network.marsys.smarthome.api.mappers.capability.BrightnessApiMapper
+import network.marsys.smarthome.api.mappers.QuantityCapabilityApiMapper
 import network.marsys.smarthome.api.mappers.capability.BrightnessDomainMapper
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintApiMapper
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintDomainMapper.optional
@@ -27,7 +27,11 @@ object LightApiMapper : Mapper<Light, LightEntityResponse> {
 
     private fun map(state: Light.State.Known) = LightEntityResponse.State(
         onOff = CapabilityConstraintApiMapper.invoke(source = state.onOff, mapper = OnOffApiMapper),
-        brightness = CapabilityConstraintApiMapper.invoke(source = state.brightness, mapper = BrightnessApiMapper),
+        brightness = CapabilityConstraintApiMapper
+            .invoke(
+                source = state.brightness,
+                mapper = QuantityCapabilityApiMapper,
+            ),
     )
 }
 

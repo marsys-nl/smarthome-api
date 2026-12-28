@@ -4,12 +4,11 @@ import network.marsys.smarthome.api.mappers.EntityIdentifierApiMapper
 import network.marsys.smarthome.api.mappers.EntityNamingApiMapper
 import network.marsys.smarthome.api.mappers.EntityNamingDomainMapper
 import network.marsys.smarthome.api.mappers.Mapper
+import network.marsys.smarthome.api.mappers.QuantityCapabilityApiMapper
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintApiMapper
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintDomainMapper.optional
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintDomainMapper.required
-import network.marsys.smarthome.api.mappers.capability.MeasureDataSizeApiMapper
 import network.marsys.smarthome.api.mappers.capability.MeasureDataSizeDomainMapper
-import network.marsys.smarthome.api.mappers.capability.MeasureLoadApiMapper
 import network.marsys.smarthome.api.mappers.capability.MeasureLoadDomainMapper
 import network.marsys.smarthome.api.mappers.capability.MeasureTemperatureApiMapper
 import network.marsys.smarthome.api.mappers.capability.MeasureTemperatureDomainMapper
@@ -45,20 +44,38 @@ object SystemApiMapper : Mapper<System, SystemEntityResponse> {
         ),
         processor = SystemEntityResponse.Processor(
             load = CapabilityConstraintApiMapper
-                .invoke(source = state.processor.load, mapper = MeasureLoadApiMapper),
+                .invoke(
+                    source = state.processor.load,
+                    mapper = QuantityCapabilityApiMapper,
+                ),
             temperature = CapabilityConstraintApiMapper
-                .invoke(source = state.processor.temperature, mapper = MeasureTemperatureApiMapper),
+                .invoke(
+                    source = state.processor.temperature,
+                    mapper = MeasureTemperatureApiMapper,
+                ),
         ),
         memory = SystemEntityResponse.Memory(
             total = CapabilityConstraintApiMapper
-                .invoke(source = state.memory.total, mapper = MeasureDataSizeApiMapper),
+                .invoke(
+                    source = state.memory.total,
+                    mapper = QuantityCapabilityApiMapper,
+                ),
             available = CapabilityConstraintApiMapper
-                .invoke(source = state.memory.available, mapper = MeasureDataSizeApiMapper),
+                .invoke(
+                    source = state.memory.available,
+                    mapper = QuantityCapabilityApiMapper,
+                ),
             swap = SystemEntityResponse.Swap(
                 total = CapabilityConstraintApiMapper
-                    .invoke(source = state.memory.swap.total, mapper = MeasureDataSizeApiMapper),
+                    .invoke(
+                        source = state.memory.swap.total,
+                        mapper = QuantityCapabilityApiMapper,
+                    ),
                 available = CapabilityConstraintApiMapper
-                    .invoke(source = state.memory.swap.available, mapper = MeasureDataSizeApiMapper),
+                    .invoke(
+                        source = state.memory.swap.available,
+                        mapper = QuantityCapabilityApiMapper,
+                    ),
             ),
         ),
         startedAt = SystemEntityResponse.StartedAt(

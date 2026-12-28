@@ -1,4 +1,4 @@
-package network.marsys.smarthome.api.mappers.platform
+package network.marsys.smarthome.api.mappers.capability
 
 import de.infix.testBalloon.framework.core.testSuite
 import dev.nmarsman.expect.api.expectThat
@@ -18,8 +18,8 @@ import network.marsys.smarthome.domain.entity.System
 import network.marsys.smarthome.domain.entity.Thermostat
 import network.marsys.smarthome.domain.entity.formattedName
 
-val ContextMapperTest by testSuite(
-    name = "Context mapper tests",
+val CapabilityContextMapperTest by testSuite(
+    name = "Capability context mapper tests",
 ) {
     val examples = mapOf(
         System.MemoryType.Available to ContextElementMessage.MemoryType.Available,
@@ -33,7 +33,7 @@ val ContextMapperTest by testSuite(
     test(name = "Mapping an empty context results in an empty context message") {
         val context = Capability.Context.Empty
 
-        expectThat(ContextApiMapper.invoke(context))
+        expectThat(CapabilityContextApiMapper.invoke(context))
             .isA<ContextMessage>()
             .get(ContextMessage::elements)
             .isEmpty()
@@ -46,7 +46,7 @@ val ContextMapperTest by testSuite(
         ) {
             val context = Capability.Context.Empty + original
 
-            expectThat(ContextApiMapper.invoke(context))
+            expectThat(CapabilityContextApiMapper.invoke(context))
                 .isA<ContextMessage>()
                 .get(ContextMessage::elements)
                 .single()
@@ -57,7 +57,7 @@ val ContextMapperTest by testSuite(
     test(name = "Mapping multiple context elements results in a context message that contains all context elements - different types") {
         val context = Capability.Context.Empty + System.MemoryType.Total + Thermostat.TemperatureType.Outdoor
 
-        expectThat(ContextApiMapper.invoke(context))
+        expectThat(CapabilityContextApiMapper.invoke(context))
             .isA<ContextMessage>()
             .get(ContextMessage::elements)
             .hasSize(2)
@@ -70,7 +70,7 @@ val ContextMapperTest by testSuite(
     test(name = "Mapping multiple context elements results in a context message that contains all context elements - same type") {
         val context = Capability.Context.Empty + System.MemoryType.Total + System.MemoryType.Available
 
-        expectThat(ContextApiMapper.invoke(context))
+        expectThat(CapabilityContextApiMapper.invoke(context))
             .isA<ContextMessage>()
             .get(ContextMessage::elements)
             .hasSize(2)
@@ -83,14 +83,14 @@ val ContextMapperTest by testSuite(
     test(name = "Mapping an unsupported context element results in an error") {
         val context = Capability.Context.Empty + Unsupported
 
-        expectThrows<IllegalStateException> { ContextApiMapper.invoke(context) }
+        expectThrows<IllegalStateException> { CapabilityContextApiMapper.invoke(context) }
             .hasMessage("Unsupported context element type: Unsupported")
     }
 
     test(name = "Mapping an empty context message results in an empty context") {
         val message = ContextMessage(elements = emptyList())
 
-        expectThat(ContextDomainMapper.invoke(message))
+        expectThat(CapabilityContextDomainMapper.invoke(message))
             .isA<Capability.Context.Empty>()
     }
 
@@ -101,7 +101,7 @@ val ContextMapperTest by testSuite(
         ) {
             val message = ContextMessage(elements = listOf(original))
 
-            expectThat(ContextDomainMapper.invoke(message))
+            expectThat(CapabilityContextDomainMapper.invoke(message))
                 .isA<Capability.Context>()
                 .get { expected in this }
                 .isTrue()
@@ -116,7 +116,7 @@ val ContextMapperTest by testSuite(
             ),
         )
 
-        expectThat(ContextDomainMapper.invoke(message))
+        expectThat(CapabilityContextDomainMapper.invoke(message))
             .isA<Capability.Context>()
             .get { System.MemoryType.Total in this && Thermostat.TemperatureType.Outdoor in this }
             .isTrue()
@@ -130,7 +130,7 @@ val ContextMapperTest by testSuite(
             ),
         )
 
-        expectThat(ContextDomainMapper.invoke(message))
+        expectThat(CapabilityContextDomainMapper.invoke(message))
             .isA<Capability.Context>()
             .get { System.MemoryType.Total in this && System.MemoryType.Available in this }
             .isTrue()

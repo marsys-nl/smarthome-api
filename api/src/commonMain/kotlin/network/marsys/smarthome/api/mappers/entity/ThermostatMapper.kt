@@ -4,6 +4,7 @@ import network.marsys.smarthome.api.mappers.EntityIdentifierApiMapper
 import network.marsys.smarthome.api.mappers.EntityNamingApiMapper
 import network.marsys.smarthome.api.mappers.EntityNamingDomainMapper
 import network.marsys.smarthome.api.mappers.Mapper
+import network.marsys.smarthome.api.mappers.QuantityCapabilityApiMapper
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintApiMapper
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintDomainMapper.optional
 import network.marsys.smarthome.api.mappers.capability.CapabilityConstraintDomainMapper.required
@@ -43,11 +44,20 @@ object ThermostatApiMapper : Mapper<Thermostat, ThermostatEntityResponse> {
         status = CapabilityConstraintApiMapper.invoke(source = state.status, mapper = ThermostatStatusApiMapper),
         temperatures = ThermostatEntityResponse.Temperatures(
             target = CapabilityConstraintApiMapper
-                .invoke(source = state.temperatures.target, mapper = TargetTemperatureApiMapper),
+                .invoke(
+                    source = state.temperatures.target,
+                    mapper = TargetTemperatureApiMapper,
+                ),
             current = CapabilityConstraintApiMapper
-                .invoke(source = state.temperatures.current, mapper = MeasureTemperatureApiMapper),
+                .invoke(
+                    source = state.temperatures.current,
+                    mapper = MeasureTemperatureApiMapper,
+                ),
             outdoor = CapabilityConstraintApiMapper
-                .invoke(source = state.temperatures.outdoor, mapper = MeasureTemperatureApiMapper),
+                .invoke(
+                    source = state.temperatures.outdoor,
+                    mapper = MeasureTemperatureApiMapper,
+                ),
         ),
         childLock = CapabilityConstraintApiMapper
             .invoke(source = state.childLock, mapper = ChildLockApiMapper),

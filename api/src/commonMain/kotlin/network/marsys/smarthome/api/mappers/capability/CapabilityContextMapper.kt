@@ -1,4 +1,4 @@
-package network.marsys.smarthome.api.mappers.platform
+package network.marsys.smarthome.api.mappers.capability
 
 import network.marsys.smarthome.api.mappers.Mapper
 import network.marsys.smarthome.api.models.platform.ContextElementMessage
@@ -7,7 +7,7 @@ import network.marsys.smarthome.domain.capability.Capability
 import network.marsys.smarthome.domain.entity.System
 import network.marsys.smarthome.domain.entity.Thermostat
 
-internal object ContextApiMapper : Mapper<Capability.Context, ContextMessage> {
+internal object CapabilityContextApiMapper : Mapper<Capability.Context, ContextMessage> {
     override fun invoke(source: Capability.Context): ContextMessage =
         ContextMessage(
             elements = when (source) {
@@ -23,7 +23,7 @@ internal object ContextApiMapper : Mapper<Capability.Context, ContextMessage> {
         )
 }
 
-internal object ContextDomainMapper : Mapper<ContextMessage, Capability.Context> {
+internal object CapabilityContextDomainMapper : Mapper<ContextMessage, Capability.Context> {
     override fun invoke(source: ContextMessage): Capability.Context =
         when (source.elements) {
             emptyList<ContextElementMessage>() -> Capability.Context.Empty

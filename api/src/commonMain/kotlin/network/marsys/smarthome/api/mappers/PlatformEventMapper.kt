@@ -1,7 +1,7 @@
 package network.marsys.smarthome.api.mappers
 
-import network.marsys.smarthome.api.mappers.platform.CapabilityApiMapper
-import network.marsys.smarthome.api.mappers.platform.CapabilityDomainMapper
+import network.marsys.smarthome.api.mappers.capability.CapabilityApiMapper
+import network.marsys.smarthome.api.mappers.capability.CapabilityDomainMapper
 import network.marsys.smarthome.api.models.platform.PlatformEventMessage
 import network.marsys.smarthome.domain.entity.EntityIdentifier
 import network.marsys.smarthome.domain.platform.PlatformEvent

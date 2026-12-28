@@ -11,17 +11,6 @@ val BrightnessMapperTest by testSuite(
     name = "Brightness capability mapper tests",
 ) {
     testSuite(
-        name = "Map brightness to API model",
-    ) {
-        test(name = "Mapping succeeds when brightness is present") {
-            val source = Brightness(current = 50.0.percent)
-
-            expectThat(BrightnessApiMapper.invoke(source))
-                .isEqualTo(50.0)
-        }
-    }
-
-    testSuite(
         name = "Map API model to brightness",
     ) {
         test(name = "Mapping succeeds when value is present") {

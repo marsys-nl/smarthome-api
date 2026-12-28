@@ -1,11 +1,9 @@
 package network.marsys.smarthome.api.mappers.capability
 
 import network.marsys.smarthome.api.mappers.CapabilityDomainMapper
-import network.marsys.smarthome.api.mappers.ContextAwareMapper
 import network.marsys.smarthome.api.mappers.Mapper
 import network.marsys.smarthome.api.models.entity.ThermostatEntityResponse
 import network.marsys.smarthome.domain.capability.Capability
-import network.marsys.smarthome.domain.capability.ThermostatMode
 import network.marsys.smarthome.domain.capability.ThermostatStatus
 
 object ThermostatStatusApiMapper : Mapper<ThermostatStatus, ThermostatEntityResponse.Status> {

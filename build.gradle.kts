@@ -32,6 +32,8 @@ detekt {
 }
 
 kover {
+    useJacoco("0.8.17-SNAPSHOT")
+
     merge {
         allProjects {
             it.buildFile.exists()

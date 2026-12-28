@@ -239,6 +239,17 @@ val CapabilityMapperTest by testSuite(
             expectThrows<IllegalArgumentException> { CapabilityDomainMapper.invoke(source = message) }
                 .hasMessage("Unknown capability type: 'unknown'")
         }
+
+        test(name = "Mapping a enum capability message with unknown value will result in an exception") {
+            val message = CapabilityMessage.EnumValue(
+                type = "thermostatStatus",
+                context = ContextMessage(elements = emptyList()),
+                current = "unknown-value",
+            )
+
+            expectThrows<IllegalArgumentException> { CapabilityDomainMapper.invoke(source = message) }
+                .hasMessage("Unknown thermostat status value: 'unknown-value'")
+        }
     }
 
     testSuite(

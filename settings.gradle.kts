@@ -29,6 +29,15 @@ dependencyResolutionManagement {
                 includeModuleByRegex("network\\.marsys\\.smarthome", "smarthome-.*")
             }
         }
+
+        maven("https://central.sonatype.com/repository/maven-snapshots/") {
+            content {
+                includeGroup("org.jacoco")
+            }
+            mavenContent {
+                snapshotsOnly()
+            }
+        }
     }
 }
 
